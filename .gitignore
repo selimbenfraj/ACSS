@@ -1,2 +1,12 @@
 # Ignore all raw data
 data/raw/**/*.csv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mlflow/
+mlruns/
+mlartifacts/
+mlflow-artifacts/
+artifacts/
+.venv/
+.env

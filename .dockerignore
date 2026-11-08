@@ -1,0 +1,4 @@
+**
+!mlops
+!mlops/Dockerfile
+!mlops/mlflow_server_entrypoint.py
