@@ -1,0 +1,2 @@
+-r requirements-mlops.txt
+evidently==0.7.23
