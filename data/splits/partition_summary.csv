@@ -1,0 +1,16 @@
+Task,Partition,Records,Percentage
+multilingual_type,train,2800,70.0
+multilingual_type,validation,600,15.0
+multilingual_type,test,600,15.0
+multilingual_priority,train,2800,70.0
+multilingual_priority,validation,600,15.0
+multilingual_priority,test,600,15.0
+multilingual_queue,train,2800,70.0
+multilingual_queue,validation,600,15.0
+multilingual_queue,test,600,15.0
+customer_type,train,5088,60.08
+customer_type,validation,1690,19.96
+customer_type,test,1691,19.97
+customer_priority,train,5065,59.81
+customer_priority,validation,1705,20.13
+customer_priority,test,1699,20.06

@@ -1,0 +1,2 @@
+# Ignore all raw data
+data/raw/**/*.csv
