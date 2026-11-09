@@ -1,2 +1,16 @@
-# Ignore all raw data
 data/raw/**/*.csv
+
+*.csv
+# Ignore large file types
+*.pkl
+*.bin
+*.pt
+*.csv
+
+# Ignore large data folders
+data/raw/
+data/splits/
+
+# Ignore model weights and results
+results/
+models/
