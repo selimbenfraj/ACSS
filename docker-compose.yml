@@ -171,7 +171,7 @@ secrets:
     file: ./secrets/app_db_password.txt
 
   mlflow_db_password:
-    file: ./secrets/mlflow_db_password.txt
+    environment: MLFLOW_DB_PASSWORD
 
   llm_api_key:
     file: ./secrets/llm_api_key.txt
