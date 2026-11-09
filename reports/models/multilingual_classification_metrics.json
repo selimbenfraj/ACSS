@@ -1,0 +1,222 @@
+{
+  "model_family": "TF-IDF word n-grams + LogisticRegression",
+  "dataset": "data/splits/multilingual_{task}/{train,validation,test}.csv",
+  "random_state": 42,
+  "scikit_learn_version": "1.8.0",
+  "joblib_version": "1.5.3",
+  "trained_at_utc": "2026-11-09T17:45:19.035070+00:00",
+  "tasks": {
+    "priority": {
+      "validation": {
+        "accuracy": 0.6316666666666667,
+        "macro_f1": 0.5821676787345275
+      },
+      "test": {
+        "accuracy": 0.565,
+        "macro_f1": 0.5139302718319276,
+        "classification_report": {
+          "high": {
+            "precision": 0.6374501992031872,
+            "recall": 0.6451612903225806,
+            "f1-score": 0.6412825651302605,
+            "support": 248.0
+          },
+          "low": {
+            "precision": 0.574468085106383,
+            "recall": 0.24107142857142858,
+            "f1-score": 0.33962264150943394,
+            "support": 112.0
+          },
+          "medium": {
+            "precision": 0.5033112582781457,
+            "recall": 0.6333333333333333,
+            "f1-score": 0.5608856088560885,
+            "support": 240.0
+          },
+          "accuracy": 0.565,
+          "macro avg": {
+            "precision": 0.571743180862572,
+            "recall": 0.5065220174091142,
+            "f1-score": 0.5139302718319276,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.5720379615351006,
+            "recall": 0.565,
+            "f1-score": 0.5528139302113707,
+            "support": 600.0
+          }
+        }
+      },
+      "train_rows": 2800,
+      "validation_rows": 600,
+      "test_rows": 600,
+      "labels": [
+        "high",
+        "low",
+        "medium"
+      ],
+      "artifact": "backend/models/multilingual_priority.joblib"
+    },
+    "queue": {
+      "validation": {
+        "accuracy": 0.5283333333333333,
+        "macro_f1": 0.3940954968426498
+      },
+      "test": {
+        "accuracy": 0.545,
+        "macro_f1": 0.4325648947506592,
+        "classification_report": {
+          "Billing and Payments": {
+            "precision": 0.9318181818181818,
+            "recall": 0.803921568627451,
+            "f1-score": 0.8631578947368421,
+            "support": 51.0
+          },
+          "Customer Service": {
+            "precision": 0.45098039215686275,
+            "recall": 0.48936170212765956,
+            "f1-score": 0.46938775510204084,
+            "support": 94.0
+          },
+          "General Inquiry": {
+            "precision": 1.0,
+            "recall": 0.125,
+            "f1-score": 0.2222222222222222,
+            "support": 8.0
+          },
+          "Human Resources": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "IT Support": {
+            "precision": 0.39285714285714285,
+            "recall": 0.16417910447761194,
+            "f1-score": 0.23157894736842105,
+            "support": 67.0
+          },
+          "Product Support": {
+            "precision": 0.47572815533980584,
+            "recall": 0.47115384615384615,
+            "f1-score": 0.47342995169082125,
+            "support": 104.0
+          },
+          "Returns and Exchanges": {
+            "precision": 0.8125,
+            "recall": 0.4482758620689655,
+            "f1-score": 0.5777777777777777,
+            "support": 29.0
+          },
+          "Sales and Pre-Sales": {
+            "precision": 0.75,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.41379310344827586,
+            "support": 21.0
+          },
+          "Service Outages and Maintenance": {
+            "precision": 1.0,
+            "recall": 0.2857142857142857,
+            "f1-score": 0.4444444444444444,
+            "support": 21.0
+          },
+          "Technical Support": {
+            "precision": 0.5273972602739726,
+            "recall": 0.7817258883248731,
+            "f1-score": 0.6298568507157464,
+            "support": 197.0
+          },
+          "accuracy": 0.545,
+          "macro avg": {
+            "precision": 0.6341281132445966,
+            "recall": 0.38550465432089787,
+            "f1-score": 0.4325648947506592,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.5632030018936889,
+            "recall": 0.545,
+            "f1-score": 0.5225568791513049,
+            "support": 600.0
+          }
+        }
+      },
+      "train_rows": 2800,
+      "validation_rows": 600,
+      "test_rows": 600,
+      "labels": [
+        "Billing and Payments",
+        "Customer Service",
+        "General Inquiry",
+        "Human Resources",
+        "IT Support",
+        "Product Support",
+        "Returns and Exchanges",
+        "Sales and Pre-Sales",
+        "Service Outages and Maintenance",
+        "Technical Support"
+      ],
+      "artifact": "backend/models/multilingual_queue.joblib"
+    },
+    "type": {
+      "validation": {
+        "accuracy": 0.63,
+        "macro_f1": 0.576040862268654
+      },
+      "test": {
+        "accuracy": 0.6333333333333333,
+        "macro_f1": 0.5851004535828002,
+        "classification_report": {
+          "Change": {
+            "precision": 0.8888888888888888,
+            "recall": 0.47761194029850745,
+            "f1-score": 0.6213592233009708,
+            "support": 67.0
+          },
+          "Incident": {
+            "precision": 0.6198083067092651,
+            "recall": 0.8049792531120332,
+            "f1-score": 0.7003610108303249,
+            "support": 241.0
+          },
+          "Problem": {
+            "precision": 0.47619047619047616,
+            "recall": 0.234375,
+            "f1-score": 0.31413612565445026,
+            "support": 128.0
+          },
+          "Request": {
+            "precision": 0.6595744680851063,
+            "recall": 0.7560975609756098,
+            "f1-score": 0.7045454545454546,
+            "support": 164.0
+          },
+          "accuracy": 0.6333333333333333,
+          "macro avg": {
+            "precision": 0.6611155349684341,
+            "recall": 0.5682659385965376,
+            "f1-score": 0.5851004535828002,
+            "support": 600.0
+          },
+          "weighted avg": {
+            "precision": 0.6300865853180447,
+            "recall": 0.6333333333333333,
+            "f1-score": 0.6102882503341626,
+            "support": 600.0
+          }
+        }
+      },
+      "train_rows": 2800,
+      "validation_rows": 600,
+      "test_rows": 600,
+      "labels": [
+        "Change",
+        "Incident",
+        "Problem",
+        "Request"
+      ],
+      "artifact": "backend/models/multilingual_type.joblib"
+    }
+  }
+}

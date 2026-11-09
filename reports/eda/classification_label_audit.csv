@@ -1,0 +1,39 @@
+dataset,target,label,count,percentage
+multilingual,type,Incident,1608,40.2
+multilingual,type,Request,1097,27.43
+multilingual,type,Problem,853,21.32
+multilingual,type,Change,442,11.05
+multilingual,queue,Technical Support,1317,32.92
+multilingual,queue,Product Support,690,17.25
+multilingual,queue,Customer Service,627,15.68
+multilingual,queue,IT Support,445,11.12
+multilingual,queue,Billing and Payments,338,8.45
+multilingual,queue,Returns and Exchanges,197,4.92
+multilingual,queue,Service Outages and Maintenance,141,3.52
+multilingual,queue,Sales and Pre-Sales,137,3.43
+multilingual,queue,General Inquiry,55,1.38
+multilingual,queue,Human Resources,53,1.32
+multilingual,priority,high,1649,41.23
+multilingual,priority,medium,1603,40.08
+multilingual,priority,low,748,18.7
+multilingual,language,en,1391,34.77
+multilingual,language,de,848,21.2
+multilingual,language,es,812,20.3
+multilingual,language,fr,476,11.9
+multilingual,language,pt,473,11.82
+customer,ticket_type,Refund request,1752,20.69
+customer,ticket_type,Technical issue,1747,20.63
+customer,ticket_type,Cancellation request,1695,20.01
+customer,ticket_type,Product inquiry,1641,19.38
+customer,ticket_type,Billing inquiry,1634,19.29
+customer,ticket_priority,Medium,2192,25.88
+customer,ticket_priority,Critical,2129,25.14
+customer,ticket_priority,High,2085,24.62
+customer,ticket_priority,Low,2063,24.36
+customer,ticket_status,Pending Customer Response,2881,34.02
+customer,ticket_status,Open,2819,33.29
+customer,ticket_status,Closed,2769,32.7
+customer,ticket_channel,Email,2143,25.3
+customer,ticket_channel,Phone,2132,25.17
+customer,ticket_channel,Social media,2121,25.04
+customer,ticket_channel,Chat,2073,24.48

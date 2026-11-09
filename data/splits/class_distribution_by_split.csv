@@ -1,0 +1,79 @@
+Task,Partition,Class,Percentage
+multilingual_type,train,Incident,40.21
+multilingual_type,train,Request,27.43
+multilingual_type,train,Problem,21.32
+multilingual_type,train,Change,11.04
+multilingual_type,validation,Incident,40.17
+multilingual_type,validation,Request,27.5
+multilingual_type,validation,Problem,21.33
+multilingual_type,validation,Change,11.0
+multilingual_type,test,Incident,40.17
+multilingual_type,test,Request,27.33
+multilingual_type,test,Problem,21.33
+multilingual_type,test,Change,11.17
+multilingual_priority,train,high,41.21
+multilingual_priority,train,medium,40.07
+multilingual_priority,train,low,18.71
+multilingual_priority,validation,high,41.17
+multilingual_priority,validation,medium,40.17
+multilingual_priority,validation,low,18.67
+multilingual_priority,test,high,41.33
+multilingual_priority,test,medium,40.0
+multilingual_priority,test,low,18.67
+multilingual_queue,train,Technical Support,32.93
+multilingual_queue,train,Product Support,17.25
+multilingual_queue,train,Customer Service,15.68
+multilingual_queue,train,IT Support,11.11
+multilingual_queue,train,Billing and Payments,8.46
+multilingual_queue,train,Returns and Exchanges,4.93
+multilingual_queue,train,Service Outages and Maintenance,3.54
+multilingual_queue,train,Sales and Pre-Sales,3.43
+multilingual_queue,train,General Inquiry,1.36
+multilingual_queue,train,Human Resources,1.32
+multilingual_queue,validation,Technical Support,33.0
+multilingual_queue,validation,Product Support,17.17
+multilingual_queue,validation,Customer Service,15.67
+multilingual_queue,validation,IT Support,11.17
+multilingual_queue,validation,Billing and Payments,8.33
+multilingual_queue,validation,Returns and Exchanges,5.0
+multilingual_queue,validation,Service Outages and Maintenance,3.5
+multilingual_queue,validation,Sales and Pre-Sales,3.33
+multilingual_queue,validation,General Inquiry,1.5
+multilingual_queue,validation,Human Resources,1.33
+multilingual_queue,test,Technical Support,32.83
+multilingual_queue,test,Product Support,17.33
+multilingual_queue,test,Customer Service,15.67
+multilingual_queue,test,IT Support,11.17
+multilingual_queue,test,Billing and Payments,8.5
+multilingual_queue,test,Returns and Exchanges,4.83
+multilingual_queue,test,Service Outages and Maintenance,3.5
+multilingual_queue,test,Sales and Pre-Sales,3.5
+multilingual_queue,test,General Inquiry,1.33
+multilingual_queue,test,Human Resources,1.33
+customer_type,train,Refund request,21.09
+customer_type,train,Technical issue,20.72
+customer_type,train,Cancellation request,19.67
+customer_type,train,Product inquiry,19.44
+customer_type,train,Billing inquiry,19.08
+customer_type,validation,Technical issue,21.12
+customer_type,validation,Billing inquiry,20.24
+customer_type,validation,Cancellation request,19.64
+customer_type,validation,Refund request,19.53
+customer_type,validation,Product inquiry,19.47
+customer_type,test,Cancellation request,21.41
+customer_type,test,Refund request,20.64
+customer_type,test,Technical issue,19.87
+customer_type,test,Product inquiry,19.1
+customer_type,test,Billing inquiry,18.98
+customer_priority,train,Medium,25.71
+customer_priority,train,Critical,25.15
+customer_priority,train,High,25.05
+customer_priority,train,Low,24.09
+customer_priority,validation,Medium,25.57
+customer_priority,validation,Low,25.1
+customer_priority,validation,Critical,24.99
+customer_priority,validation,High,24.34
+customer_priority,test,Medium,26.72
+customer_priority,test,Critical,25.25
+customer_priority,test,Low,24.43
+customer_priority,test,High,23.6
