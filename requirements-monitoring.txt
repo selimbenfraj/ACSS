@@ -1,0 +1,3 @@
+-r requirements-mlops.txt
+evidently==0.7.23
+sentence-transformers==3.4.1

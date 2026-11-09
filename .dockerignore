@@ -1,0 +1,17 @@
+**
+!backend/
+!backend/requirements.txt
+!backend/requirements-embeddings.txt
+!backend/requirements-mlops.txt
+!backend/app/
+!backend/app/**
+!backend/models/
+!backend/models/**
+!backend/data/
+!backend/data/**
+!mlops/
+!mlops/**
+!mlops/Dockerfile
+!mlops/mlflow_server_entrypoint.py
+
+!backend/docker_entrypoint.py

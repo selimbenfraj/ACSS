@@ -1,0 +1,186 @@
+services:
+  app-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${APP_DB_NAME:-acss}
+      POSTGRES_USER: ${APP_DB_USER:-acss}
+      POSTGRES_PASSWORD_FILE: /run/secrets/app_db_password
+    secrets:
+      - app_db_password
+    volumes:
+      - app_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${APP_DB_USER:-acss} -d ${APP_DB_NAME:-acss}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        INSTALL_DENSE_EMBEDDINGS: ${INSTALL_DENSE_EMBEDDINGS:-false}
+        INSTALL_MLFLOW_CLIENT: ${INSTALL_MLFLOW_CLIENT:-true}
+    restart: unless-stopped
+    environment:
+      APP_DB_USER: ${APP_DB_USER:-acss}
+      APP_DB_NAME: ${APP_DB_NAME:-acss}
+      CORS_ORIGINS: ${CORS_ORIGINS:?Set CORS_ORIGINS in .env}
+      KNOWLEDGE_DIR: /app/data/knowledge
+      MODEL_DIR: /app/models
+      AUTH_REQUIRED: ${AUTH_REQUIRED:-true}
+      ACCESS_TOKEN_EXPIRE_SECONDS: ${ACCESS_TOKEN_EXPIRE_SECONDS:-3600}
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:?Set BOOTSTRAP_ADMIN_EMAIL in .env}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-20}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      EMBEDDING_ENABLED: ${EMBEDDING_ENABLED:-false}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      HF_HOME: /cache/huggingface
+      QDRANT_URL: ${QDRANT_URL:-http://qdrant:6333}
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-acss_knowledge}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+      SMTP_STARTTLS: ${SMTP_STARTTLS:-true}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:?Set PUBLIC_APP_URL in .env}
+      SLA_CRITICAL_HOURS: ${SLA_CRITICAL_HOURS:-4}
+      SLA_HIGH_HOURS: ${SLA_HIGH_HOURS:-8}
+      SLA_MEDIUM_HOURS: ${SLA_MEDIUM_HOURS:-24}
+      SLA_LOW_HOURS: ${SLA_LOW_HOURS:-72}
+      SLA_FIRST_RESPONSE_CRITICAL_HOURS: ${SLA_FIRST_RESPONSE_CRITICAL_HOURS:-1}
+      SLA_FIRST_RESPONSE_HIGH_HOURS: ${SLA_FIRST_RESPONSE_HIGH_HOURS:-4}
+      SLA_FIRST_RESPONSE_MEDIUM_HOURS: ${SLA_FIRST_RESPONSE_MEDIUM_HOURS:-8}
+      SLA_FIRST_RESPONSE_LOW_HOURS: ${SLA_FIRST_RESPONSE_LOW_HOURS:-24}
+    secrets:
+      - app_db_password
+      - jwt_secret
+      - bootstrap_admin_password
+      - llm_api_key
+      - qdrant_api_key
+      - smtp_password
+      - chat_webhook_url
+    depends_on:
+      app-db:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - knowledge_data:/app/data/knowledge
+      - hf_cache:/cache/huggingface
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-5173}:80"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  mlflow-db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${MLFLOW_DB_USER:-mlflow}
+      POSTGRES_PASSWORD_FILE: /run/secrets/mlflow_db_password
+      POSTGRES_DB: ${MLFLOW_DB_NAME:-mlflow}
+    secrets:
+      - mlflow_db_password
+    volumes:
+      - mlflow_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MLFLOW_DB_USER:-mlflow} -d ${MLFLOW_DB_NAME:-mlflow}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: mlops/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mlflow-db:
+        condition: service_healthy
+    environment:
+      MLFLOW_DB_USER: ${MLFLOW_DB_USER:-mlflow}
+      MLFLOW_DB_NAME: ${MLFLOW_DB_NAME:-mlflow}
+    secrets:
+      - mlflow_db_password
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+
+volumes:
+  app_db_data:
+  mlflow_db_data:
+  mlflow_artifacts:
+  hf_cache:
+  knowledge_data:
+  qdrant_data:
+
+secrets:
+  jwt_secret:
+    file: ./secrets/jwt_secret.txt
+
+  bootstrap_admin_password:
+    file: ./secrets/bootstrap_admin_password.txt
+
+  app_db_password:
+    file: ./secrets/app_db_password.txt
+
+  mlflow_db_password:
+    file: ./secrets/mlflow_db_password.txt
+
+  llm_api_key:
+    file: ./secrets/llm_api_key.txt
+
+  qdrant_api_key:
+    file: ./secrets/qdrant_api_key.txt
+
+  smtp_password:
+    file: ./secrets/smtp_password.txt
+
+  chat_webhook_url:
+    file: ./secrets/chat_webhook_url.txt

@@ -1,0 +1,8 @@
+pandas==2.2.3
+numpy==2.2.1
+matplotlib
+seaborn
+plotly
+scikit-learn
+jupyter
+-r requirements-mlops-dev.txt

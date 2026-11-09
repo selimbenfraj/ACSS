@@ -1,0 +1,23 @@
+# Ignore all raw data
+data/raw/**/*.csv
+secrets/**
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mlflow/
+mlruns/
+mlartifacts/
+mlflow-artifacts/
+artifacts/
+.venv/
+.env
+
+# Local application database
+*.db
+
+# Trained ACSS model binaries (reproducible via scripts/train_ticket_classifier.py)
+
+.env
+secrets/
+__pycache__/
+node_modules/
