@@ -1,0 +1,131 @@
+name: ACSS application CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acss-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            backend/requirements.txt
+            requirements-mlops-dev.txt
+      - name: Install backend and complete MLOps test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r backend/requirements.txt -r requirements-mlops-dev.txt PyYAML==6.0.3
+      - name: Require MLflow test dependency
+        run: python -c "import mlflow; print('MLflow', mlflow.__version__)"
+      - name: Compile Python modules
+        run: python -m compileall -q backend/app ai_engine mlops scripts
+      - name: Validate deployment security configuration
+        env:
+          APP_DB_PASSWORD: AcssCiOnlyAppDbPassword2026URLSafe
+          MLFLOW_DB_PASSWORD: AcssCiOnlyMlflowDbPassword2026
+          JWT_SECRET: AcssCiOnlyJwtSecretValueAtLeast64CharactersLongForTests
+          BOOTSTRAP_ADMIN_EMAIL: ci-admin@example.test
+          BOOTSTRAP_ADMIN_PASSWORD: AcssCiOnlyAdminPassword2026
+          CORS_ORIGINS: http://localhost:5173
+          PUBLIC_APP_URL: http://localhost:5173
+          AUTH_REQUIRED: "true"
+          SMTP_STARTTLS: "true"
+          LLM_ENABLED: "false"
+        run: python scripts/deployment_preflight.py --allow-local
+      - name: Run complete test suite (including MLflow tests)
+        env:
+          PYTHONPATH: backend:.
+        run: python -m pytest -q -rs
+
+  frontend-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: frontend/package.json
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm install --no-audit --no-fund --package-lock=false
+      - name: Build production frontend
+        working-directory: frontend
+        run: npm run build
+
+  docker-compose-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    needs: [backend-tests, frontend-build]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare isolated Compose environment
+        run: |
+          cat > .env <<'ENV'
+          APP_DB_NAME=acss
+          APP_DB_USER=acss
+          APP_DB_PASSWORD=AcssCiOnlyAppDbPassword2026URLSafe
+          MLFLOW_DB_USER=mlflow
+          MLFLOW_DB_NAME=mlflow
+          MLFLOW_DB_PASSWORD=AcssCiOnlyMlflowDbPassword2026
+          JWT_SECRET=AcssCiOnlyJwtSecretValueAtLeast64CharactersLongForTests
+          AUTH_REQUIRED=true
+          BOOTSTRAP_ADMIN_EMAIL=ci-admin@example.test
+          BOOTSTRAP_ADMIN_PASSWORD=AcssCiOnlyAdminPassword2026
+          CORS_ORIGINS=http://localhost:5173
+          PUBLIC_APP_URL=http://localhost:5173
+          BACKEND_PORT=8000
+          FRONTEND_PORT=5173
+          MLFLOW_PORT=5000
+          INSTALL_MLFLOW_CLIENT=true
+          INSTALL_DENSE_EMBEDDINGS=false
+          EMBEDDING_ENABLED=false
+          LLM_ENABLED=false
+          LLM_API_KEY=
+          QDRANT_API_KEY=
+          SMTP_PASSWORD=
+          CHAT_WEBHOOK_URL=
+          SMTP_STARTTLS=true
+          ENV
+          echo "APP_DB_PASSWORD=AcssCiOnlyAppDbPassword2026URLSafe" >> "$GITHUB_ENV"
+          echo "MLFLOW_DB_PASSWORD=AcssCiOnlyMlflowDbPassword2026" >> "$GITHUB_ENV"
+          echo "JWT_SECRET=AcssCiOnlyJwtSecretValueAtLeast64CharactersLongForTests" >> "$GITHUB_ENV"
+          echo "BOOTSTRAP_ADMIN_PASSWORD=AcssCiOnlyAdminPassword2026" >> "$GITHUB_ENV"
+          echo "LLM_API_KEY=" >> "$GITHUB_ENV"
+          echo "QDRANT_API_KEY=" >> "$GITHUB_ENV"
+          echo "SMTP_PASSWORD=" >> "$GITHUB_ENV"
+          echo "CHAT_WEBHOOK_URL=" >> "$GITHUB_ENV"
+      - name: Validate deployment configuration
+        run: python scripts/deployment_preflight.py --allow-local
+      - name: Validate Compose configuration
+        run: docker compose config --quiet
+      - name: Build and start complete stack
+        run: docker compose up --build -d --wait --wait-timeout 300
+      - name: Verify frontend, backend, and MLflow health
+        run: |
+          curl --fail --retry 12 --retry-delay 5 http://localhost:8000/api/v1/health
+          curl --fail --retry 12 --retry-delay 5 http://localhost:5173/
+          curl --fail --retry 12 --retry-delay 5 http://localhost:5000/health
+          curl --fail --retry 12 --retry-delay 5 http://localhost:6333/healthz
+      - name: Verify protected API rejects anonymous access
+        run: |
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:8000/api/v1/tickets)
+          test "$status" = "401"
+      - name: Collect service logs on failure
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+      - name: Stop stack and remove CI-only volumes
+        if: always()
+        run: docker compose down -v
