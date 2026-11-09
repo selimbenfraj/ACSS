@@ -162,10 +162,10 @@ volumes:
 
 secrets:
   jwt_secret:
-    file: ./secrets/jwt_secret.txt
+    environment: JWT_SECRET
 
   bootstrap_admin_password:
-    file: ./secrets/bootstrap_admin_password.txt
+    environment: BOOTSTRAP_ADMIN_PASSWORD
 
   app_db_password:
     file: ./secrets/app_db_password.txt
