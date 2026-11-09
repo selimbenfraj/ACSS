@@ -1,3 +1,21 @@
+.venv/*
 data/raw/**/*.csv
 
+*.csv
+# Ignore large file types
+*.pkl
+*.bin
+*.pt
+*.csv
 
+# Ignore large data folders
+data/raw/*
+data/splits/*
+data/processed/*
+
+# Ignore model weights and results
+results/*
+models/*
+reports/*
+notebooks/models/*
+notebooks/results/*
