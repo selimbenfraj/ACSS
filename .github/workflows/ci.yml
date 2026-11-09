@@ -109,6 +109,16 @@ jobs:
           echo "CHAT_WEBHOOK_URL=" >> "$GITHUB_ENV"
       - name: Install deployment preflight dependency
         run: python -m pip install --disable-pip-version-check python-dotenv==1.0.1
+      - name: Create and verify Docker Compose secret files
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/secrets"
+          printf '%s' 'ci-app-db-password' > "$GITHUB_WORKSPACE/secrets/app_db_password.txt"
+          printf '%s' 'ci-mlflow-db-password' > "$GITHUB_WORKSPACE/secrets/mlflow_db_password.txt"
+          test -s "$GITHUB_WORKSPACE/secrets/app_db_password.txt"
+          test -s "$GITHUB_WORKSPACE/secrets/mlflow_db_password.txt"
+          ls -la "$GITHUB_WORKSPACE/secrets"
+
       - name: Validate deployment configuration
         run: python scripts/deployment_preflight.py --allow-local
       - name: Validate Compose configuration
