@@ -1,0 +1,2 @@
+# Optional CPU semantic retrieval backend. Embeddings are persisted in the application database.
+sentence-transformers==3.4.1
