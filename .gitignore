@@ -1,21 +1,31 @@
-.venv/*
+﻿# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# Local datasets and generated reports
+*.csv
 data/raw/**/*.csv
-
-*.csv
-# Ignore large file types
-*.pkl
-*.bin
-*.pt
-*.csv
-
-# Ignore large data folders
 data/raw/*
 data/splits/*
 data/processed/*
-
-# Ignore model weights and results
-results/*
-models/*
 reports/*
+
+# Model weights and training outputs
+*.pkl
+*.bin
+*.pt
+models/*
+results/*
 notebooks/models/*
 notebooks/results/*
+
+# Local MLflow state and artifacts
+.mlflow/
+mlruns/
+mlartifacts/
+mlflow-artifacts/
+artifacts/

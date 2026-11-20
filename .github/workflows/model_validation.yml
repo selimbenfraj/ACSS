@@ -1,0 +1,73 @@
+name: ACSS model validation
+
+on:
+  push:
+    branches:
+      - Aziz
+    paths:
+      - "mlops/__init__.py"
+      - "mlops/evaluation/**"
+      - "mlops/mlflow/**"
+      - "mlops/monitoring/**"
+      - "mlops/pipelines/**"
+      - "scripts/train_demo_classifier.py"
+      - "tests/unit/test_mlops_metrics.py"
+      - "tests/unit/test_mlflow_tracking.py"
+      - "tests/unit/test_xlmr_mlflow_adapter.py"
+      - "requirements-dev.txt"
+      - "requirements-mlops*.txt"
+      - "requirements-monitoring.txt"
+      - "requirements-transformers.txt"
+      - ".github/workflows/model_validation.yml"
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - "mlops/__init__.py"
+      - "mlops/evaluation/**"
+      - "mlops/mlflow/**"
+      - "mlops/monitoring/**"
+      - "mlops/pipelines/**"
+      - "scripts/train_demo_classifier.py"
+      - "tests/unit/test_mlops_metrics.py"
+      - "tests/unit/test_mlflow_tracking.py"
+      - "tests/unit/test_xlmr_mlflow_adapter.py"
+      - "requirements-dev.txt"
+      - "requirements-mlops*.txt"
+      - "requirements-monitoring.txt"
+      - "requirements-transformers.txt"
+      - ".github/workflows/model_validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  model-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-mlops-dev.txt
+            requirements-mlops.txt
+      - name: Install MLOps test dependencies
+        run: python -m pip install -r requirements-mlops-dev.txt
+      - name: Compile model validation modules
+        run: >-
+          python -m compileall -q mlops scripts/train_demo_classifier.py
+          tests/unit/test_mlops_metrics.py
+          tests/unit/test_mlflow_tracking.py
+          tests/unit/test_xlmr_mlflow_adapter.py
+      - name: Run model validation tests
+        run: >-
+          python -m pytest -q
+          tests/unit/test_mlops_metrics.py
+          tests/unit/test_mlflow_tracking.py
+          tests/unit/test_xlmr_mlflow_adapter.py

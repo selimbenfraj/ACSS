@@ -5,3 +5,5 @@ seaborn
 plotly
 scikit-learn
 jupyter
+-r requirements-mlops-dev.txt
+pre-commit

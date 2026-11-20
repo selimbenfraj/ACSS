@@ -1,6 +1,7 @@
 
 from pathlib import Path
 import re
+import sys
 import pandas as pd
 import numpy as np
 
@@ -9,6 +10,9 @@ import numpy as np
 # ============================================================
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from mlops.mlflow.tracking import log_artifact, log_metrics, start_experiment_run
 
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
@@ -432,36 +436,59 @@ def export_datasets(multilingual, customer, common):
 
 def main():
 
-    multilingual_raw, customer_raw = load_datasets()
+    with start_experiment_run(
+        "auto_triage",
+        run_name="ticket-data-preparation",
+        parameters={
+            "pipeline": "scripts/01_data_preparation.py",
+            "dataset_version": "current-local-inputs",
+            "anonymization_enabled": True,
+            "raw_examples_logged": False,
+        },
+        tags={"acss.pipeline_stage": "data-preparation"},
+    ) as run:
+        multilingual_raw, customer_raw = load_datasets()
 
-    multilingual_clean = prepare_multilingual(
-        multilingual_raw
-    )
+        multilingual_clean = prepare_multilingual(
+            multilingual_raw
+        )
 
-    customer_clean = prepare_customer(
-        customer_raw
-    )
+        customer_clean = prepare_customer(
+            customer_raw
+        )
 
-    common = create_common_schema(
-        multilingual_clean,
-        customer_clean
-    )
+        common = create_common_schema(
+            multilingual_clean,
+            customer_clean
+        )
 
-    export_datasets(
-        multilingual_clean,
-        customer_clean,
-        common
-    )
+        export_datasets(
+            multilingual_clean,
+            customer_clean,
+            common
+        )
 
-    generate_quality_report(
-        multilingual_clean,
-        "multilingual"
-    )
+        generate_quality_report(
+            multilingual_clean,
+            "multilingual"
+        )
 
-    generate_quality_report(
-        customer_clean,
-        "customer"
-    )
+        generate_quality_report(
+            customer_clean,
+            "customer"
+        )
+
+        log_metrics({
+            "rows_source_a": len(multilingual_clean),
+            "rows_source_b": len(customer_clean),
+            "rows_combined": len(common),
+            "duplicates_removed_source_a": len(multilingual_raw) - len(multilingual_clean),
+            "duplicates_removed_source_b": len(customer_raw) - len(customer_clean),
+        })
+
+        # These reports contain aggregate schema and quality counts, not ticket rows.
+        log_artifact(str(PROCESSED_DIR / "quality_report_multilingual.csv"), "quality")
+        log_artifact(str(PROCESSED_DIR / "quality_report_customer.csv"), "quality")
 
     print("\n========== FINAL SUMMARY ==========")
 
@@ -470,6 +497,7 @@ def main():
     print("Unified tickets:", len(common))
 
     print("\nPreparation completed successfully!")
+    print(f"MLflow run: {run.info.run_id}")
 
 
 if __name__ == "__main__":
