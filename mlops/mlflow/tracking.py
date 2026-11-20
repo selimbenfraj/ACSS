@@ -189,13 +189,21 @@ def log_sklearn_model(
     *,
     registered_model_name: str | None = None,
     input_example: Any | None = None,
+    serialization_format: str | None = None,
+    skops_trusted_types: list[str] | None = None,
 ) -> Any:
-    """Log a scikit-learn model; registration occurs only when explicitly requested."""
+    """Log a scikit-learn model; registration occurs only when explicitly requested.
+
+    ``skops_trusted_types`` should contain only reviewed custom estimator types
+    required to load the artifact.
+    """
     return mlflow.sklearn.log_model(
         sk_model=model,
         name="model",
         input_example=input_example,
         registered_model_name=registered_model_name,
+        serialization_format=serialization_format,
+        skops_trusted_types=skops_trusted_types,
     )
 
 

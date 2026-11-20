@@ -1,0 +1,52 @@
+name: Repository hygiene
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  notebook-and-size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install notebook checker
+        run: python -m pip install nbstripout==0.9.2
+      - name: Check changed notebooks and file sizes
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          base = os.environ.get("PR_BASE_SHA") if os.environ["EVENT_NAME"] == "pull_request" else os.environ.get("PUSH_BEFORE_SHA")
+          if base and set(base) != {"0"}:
+              command = ["git", "diff", "--name-only", "--diff-filter=AM", f"{base}...HEAD"]
+          else:
+              command = ["git", "diff-tree", "--no-commit-id", "--name-only", "--diff-filter=AM", "-r", "HEAD"]
+          changed = subprocess.check_output(command, text=True).splitlines()
+          notebooks = [name for name in changed if name.startswith("notebooks/") and name.endswith(".ipynb") and Path(name).is_file() and Path(name).stat().st_size > 0]
+          if notebooks:
+              result = subprocess.run(["nbstripout", "--verify", *notebooks], capture_output=True, text=True)
+              if result.returncode:
+                  print("Changed notebook(s) contain cell outputs or execution counts. Run the nbstripout pre-commit hook and recommit.")
+                  sys.exit(1)
+          limit = 10 * 1024 * 1024
+          oversized = [f"{name} ({Path(name).stat().st_size} bytes)" for name in changed if Path(name).is_file() and Path(name).stat().st_size > limit]
+          if oversized:
+              print("Files exceed the 10 MiB repository limit:", *oversized, sep="\n- ")
+              sys.exit(1)
+          print(f"Size check passed for {len(changed)} changed files (10 MiB limit).")
+          PY

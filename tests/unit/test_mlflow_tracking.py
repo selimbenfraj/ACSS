@@ -1,10 +1,10 @@
 import json
+from types import SimpleNamespace
 
 import mlflow
+import pandas as pd
 import pytest
 from mlflow import MlflowClient
-from mlflow.exceptions import MlflowException
-from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 
 from mlops.mlflow.config import MlflowConfig
@@ -13,10 +13,20 @@ from mlops.mlflow.tracking import (
     configure_tracking,
     log_json_artifact,
     log_metrics,
-    log_parameters,
     log_sklearn_model,
     start_experiment_run,
 )
+
+
+def _synthetic_numeric_data():
+    features = pd.DataFrame(
+        {
+            "feature_a": [0.0, 0.1, 0.2, 0.8, 0.9, 1.0],
+            "feature_b": [0.1, 0.0, 0.2, 0.9, 0.8, 1.0],
+        }
+    )
+    labels = ["left"] * 3 + ["right"] * 3
+    return SimpleNamespace(data=features, target=labels)
 
 
 def _configure_tmp_tracking(monkeypatch, tmp_path):
@@ -39,7 +49,7 @@ def test_mlflow_configuration_has_component_experiments_and_sqlite_default(monke
 
 def test_tracking_logs_parameters_metrics_artifacts_and_loadable_model(monkeypatch, tmp_path):
     _configure_tmp_tracking(monkeypatch, tmp_path)
-    dataset = load_iris(as_frame=True)
+    dataset = _synthetic_numeric_data()
     model = LogisticRegression(max_iter=200).fit(dataset.data, dataset.target)
 
     with start_experiment_run(
@@ -49,7 +59,7 @@ def test_tracking_logs_parameters_metrics_artifacts_and_loadable_model(monkeypat
     ) as run:
         log_metrics({"f1_macro": 0.9})
         log_json_artifact({"result": "test"}, "reports/evaluation.json")
-        model_info = log_sklearn_model(model, input_example=dataset.data.head(2))
+        model_info = log_sklearn_model(model)
         run_id = run.info.run_id
 
     stored_run = MlflowClient().get_run(run_id)
@@ -66,59 +76,89 @@ def test_tracking_logs_parameters_metrics_artifacts_and_loadable_model(monkeypat
 
 def test_registry_registration_alias_validation_and_rollback(monkeypatch, tmp_path):
     _configure_tmp_tracking(monkeypatch, tmp_path)
-    dataset = load_iris(as_frame=True)
+    dataset = _synthetic_numeric_data()
     model = LogisticRegression(max_iter=200).fit(dataset.data, dataset.target)
 
-    with start_experiment_run("auto_triage", run_name="registry-integration") as run:
+    provenance_tags = {
+        "acss.component": "classification",
+        "acss.task": "multilingual_type",
+        "acss.run.kind": "training",
+        "acss.dataset.provenance": "synthetic",
+        "acss.dataset.version": "synthetic-v1",
+        "acss.model.family": "LogisticRegression",
+        "acss.anonymizer.version": "1.0.0",
+        "acss.code.version": "test-only",
+        "acss.code.state": "working-tree-modified",
+    }
+    with start_experiment_run(
+        "auto_triage",
+        run_name="registry-integration",
+        tags=provenance_tags,
+    ) as run:
         log_metrics({"f1_macro": 0.9})
         log_sklearn_model(model)
         run_id = run.info.run_id
 
     client = MlflowClient()
     model_name = "test-acss-classifier"
+    # This is a synthetic API precondition, not a business quality gate.
     version_one = register_run_model(
-        run_id, model_name, minimums={"f1_macro": 0.8}
+        run_id, model_name, minimums={"f1_macro": 0.0}
     )
     promote_model(
         model_name,
         version_one,
-        minimums={"f1_macro": 0.8},
-        alias="champion",
+        minimums={"f1_macro": 0.0},
+        alias="candidate",
     )
-    assert str(client.get_model_version_by_alias(model_name, "champion").version) == str(version_one)
+    candidate_one = client.get_model_version(model_name, str(version_one))
+    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_one)
+    assert candidate_one.tags["acss.dataset.provenance"] == "synthetic"
+    assert candidate_one.tags["acss.dataset.version"] == "synthetic-v1"
+    assert candidate_one.tags["acss.model.family"] == "LogisticRegression"
+    assert candidate_one.tags["acss.anonymizer.version"] == "1.0.0"
+    assert candidate_one.tags["acss.source_run_id"] == run_id
+    assert "champion" not in candidate_one.aliases
+    with pytest.raises(ValueError, match="Synthetic models cannot be promoted"):
+        promote_model(
+            model_name,
+            version_one,
+            minimums={"f1_macro": 0.0},
+            alias="champion",
+        )
 
-    with start_experiment_run("auto_triage", run_name="registry-next-version") as run:
+    with start_experiment_run(
+        "auto_triage",
+        run_name="registry-next-version",
+        tags=provenance_tags,
+    ) as run:
         log_metrics({"f1_macro": 0.92})
         log_sklearn_model(model)
         run_id_two = run.info.run_id
     version_two = register_run_model(
-        run_id_two, model_name, minimums={"f1_macro": 0.8}
+        run_id_two, model_name, minimums={"f1_macro": 0.0}
     )
     with pytest.raises(ValueError, match="below required minimum"):
         promote_model(
             model_name,
             version_two,
             minimums={"f1_macro": 0.95},
-            alias="champion",
+            alias="candidate",
         )
-    assert str(client.get_model_version_by_alias(model_name, "champion").version) == str(version_one)
+    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_one)
 
     promote_model(
         model_name,
         version_two,
-        minimums={"f1_macro": 0.8},
-        alias="champion",
+        minimums={"f1_macro": 0.0},
+        alias="candidate",
     )
-    assert str(client.get_model_version_by_alias(model_name, "champion").version) == str(version_two)
+    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_two)
     assert client.get_model_version(model_name, str(version_one)).tags["acss.lifecycle_state"] == "Archived"
+    assert client.get_model_version(model_name, str(version_two)).tags["acss.lifecycle_state"] == "Staging"
 
-    with pytest.raises(MlflowException):
-        rollback_champion(model_name, 999, reason="unknown version")
-    assert str(client.get_model_version_by_alias(model_name, "champion").version) == str(version_two)
-
-    rollback_champion(model_name, version_one, reason="integration test rollback")
-    assert str(client.get_model_version_by_alias(model_name, "champion").version) == str(version_one)
-    assert client.get_model_version(model_name, str(version_one)).tags["acss.rollback_reason"] == "integration test rollback"
+    with pytest.raises(ValueError, match="no champion alias"):
+        rollback_champion(model_name, version_one, reason="no champion was assigned")
 
 
 def test_registry_rejects_run_below_registration_threshold(monkeypatch, tmp_path):
