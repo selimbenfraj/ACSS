@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-import math
-from numbers import Real
+import hashlib
 from typing import Mapping
 
 import mlflow
@@ -12,6 +11,7 @@ from mlflow import MlflowClient
 from mlflow.entities import LoggedModelStatus
 from mlflow.exceptions import MlflowException
 
+from mlops.evaluation.acceptance import validate_metrics
 from mlops.mlflow.tracking import configure_tracking, validate_safe_metadata
 
 
@@ -26,35 +26,23 @@ PROVENANCE_TAG_KEYS = (
     "acss.task",
     "acss.dataset.provenance",
     "acss.dataset.version",
+    "acss.dataset.fingerprint",
     "acss.model.family",
     "acss.anonymizer.version",
+    "acss.preprocessing.contract",
+    "acss.label.contract",
+    "acss.confidence.method",
+    "acss.confidence.calibrated",
+    "acss.confidence.calibration_reference",
     "acss.code.version",
     "acss.code.state",
+    "acss.code.fingerprint",
+    "acss.code.fingerprint.complete",
+    "acss.code.fingerprint.scope",
+    "acss.code.fingerprint.status",
+    "acss.code.untracked_source_files",
 )
 ALLOWED_ALIASES = {"candidate", "champion"}
-
-
-def validate_metrics(
-    metrics: Mapping[str, float], minimums: Mapping[str, float]
-) -> None:
-    """Require non-empty metric thresholds and reject missing/invalid values."""
-    if not minimums:
-        raise ValueError("At least one validation threshold is required")
-    failures: list[str] = []
-    for name, minimum in minimums.items():
-        if isinstance(minimum, bool) or not isinstance(minimum, Real) or not math.isfinite(minimum):
-            failures.append(f"configured minimum for {name!r} is not a finite number")
-            continue
-        if name not in metrics:
-            failures.append(f"missing required metric {name!r}")
-            continue
-        value = metrics[name]
-        if isinstance(value, bool) or not isinstance(value, Real) or not math.isfinite(value):
-            failures.append(f"metric {name!r} is not a finite number")
-        elif value < minimum:
-            failures.append(f"metric {name!r}={value} is below required minimum {minimum}")
-    if failures:
-        raise ValueError("Model validation failed: " + "; ".join(failures))
 
 
 def _model_versions_for_name(client: MlflowClient, model_name: str):
@@ -301,6 +289,16 @@ def _sync_lifecycle_tags(
         client.set_model_version_tag(model_name, version, LIFECYCLE_TAG, state)
 
 
+def _apply_alias_transition(
+    client: MlflowClient, model_name: str, version: str, alias: str
+) -> None:
+    """Apply an already validated alias transition and synchronize lifecycle tags."""
+    if alias not in ALLOWED_ALIASES:
+        raise ValueError(f"alias must be one of {sorted(ALLOWED_ALIASES)}")
+    client.set_registered_model_alias(model_name, alias, version)
+    _sync_lifecycle_tags(client, model_name)
+
+
 def promote_model(
     model_name: str,
     version: int | str,
@@ -309,48 +307,35 @@ def promote_model(
     alias: str = "candidate",
     approval_record: str | None = None,
 ) -> None:
-    """Revalidate metrics and explicitly set an alias.
+    """Fail closed; use the evaluation-bound promotion API instead.
 
-    Champion promotion rejects synthetic or missing provenance and requires a
-    traceable human approval reference. This records a reference; it cannot
-    authenticate the approver or approval system.
+    Kept as a compatibility symbol so old callers fail explicitly instead of
+    silently performing an alias update without Chapter 34 evidence.
     """
-    if alias not in ALLOWED_ALIASES:
-        raise ValueError(f"alias must be one of {sorted(ALLOWED_ALIASES)}")
-    configure_tracking()
-    registry_client = MlflowClient()
-    model_version = _require_ready_version(registry_client, model_name, version)
-    validation_metrics = _load_validation_metrics(model_version)
-    validate_metrics(validation_metrics, minimums)
+    del model_name, version, minimums, alias, approval_record
+    raise RuntimeError(
+        "Direct alias promotion is disabled; use the controlled promotion API "
+        "mlops.mlflow.promotion.promote_approved_version"
+    )
 
-    if alias == "champion":
-        source_run_id = model_version.tags.get(SOURCE_RUN_TAG) or getattr(
-            model_version, "run_id", None
-        )
-        if not source_run_id:
-            raise ValueError("Champion promotion requires source-run provenance")
-        source_run = registry_client.get_run(source_run_id)
-        source_provenance = source_run.data.tags.get("acss.dataset.provenance")
-        version_provenance = model_version.tags.get("acss.dataset.provenance")
-        if not source_provenance or source_provenance != version_provenance:
-            raise ValueError("Champion promotion requires matching source provenance metadata")
-        if source_provenance.casefold() == "synthetic":
-            raise ValueError("Synthetic models cannot be promoted to champion")
-        if not isinstance(approval_record, str) or not approval_record.strip():
-            raise ValueError("Champion promotion requires an explicit human approval record")
-        validate_safe_metadata("approval_record", approval_record)
-        registry_client.set_model_version_tag(
-            model_name,
-            model_version.version,
-            APPROVAL_RECORD_TAG,
-            approval_record.strip(),
-        )
 
-    version_text = str(model_version.version)
-    # Set the alias before changing lifecycle tags, so a failed alias update cannot
-    # leave the prior production version marked as archived.
-    registry_client.set_registered_model_alias(model_name, alias, version_text)
-    _sync_lifecycle_tags(registry_client, model_name)
+def _has_completed_champion_promotion(tags: Mapping[str, str]) -> bool:
+    prefix = "acss.promotion.history."
+    for key, value in tags.items():
+        if not key.startswith(prefix) or not key.endswith(".completed"):
+            continue
+        try:
+            event = json.loads(value)
+        except (TypeError, json.JSONDecodeError):
+            continue
+        if (
+            isinstance(event, dict)
+            and event.get("action") == "promotion"
+            and event.get("alias") == "champion"
+            and event.get("status") == "COMPLETED"
+        ):
+            return True
+    return False
 
 
 def rollback_champion(
@@ -366,6 +351,8 @@ def rollback_champion(
     configure_tracking()
     registry_client = MlflowClient()
     target = _require_ready_version(registry_client, model_name, target_version)
+    if not _has_completed_champion_promotion(target.tags):
+        raise ValueError("Rollback target has no recorded successful champion promotion")
     current_version = _get_alias_version(registry_client, model_name, "champion")
     if current_version is None:
         raise ValueError(f"Model {model_name!r} has no champion alias to roll back")
@@ -408,6 +395,21 @@ def rollback_champion(
     _sync_lifecycle_tags(registry_client, model_name)
     registry_client.set_model_version_tag(
         model_name, target_version, "acss.rollback_reason", reason.strip()
+    )
+    rollback_event = {
+        "action": "rollback",
+        "from_version": intent["from_version"],
+        "to_version": target_version,
+        "reason": reason.strip(),
+    }
+    rollback_event_id = hashlib.sha256(
+        json.dumps(rollback_event, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    registry_client.set_model_version_tag(
+        model_name,
+        target_version,
+        f"acss.promotion.history.rollback.{rollback_event_id}",
+        json.dumps(rollback_event, sort_keys=True),
     )
     registry_client.delete_model_version_tag(
         model_name, target_version, ROLLBACK_INTENT_TAG

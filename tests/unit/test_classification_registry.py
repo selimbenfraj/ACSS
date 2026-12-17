@@ -1,3 +1,4 @@
+import json
 import mlflow
 from mlflow import MlflowClient
 import pytest
@@ -7,19 +8,15 @@ import yaml
 from ai_engine.classification.data import TextClassificationSplit
 from ai_engine.classification.service import run_classification_service
 from ai_engine.classification.tracking import log_classification_result
-from ai_engine.classification.inference import (
-    ClassificationInferenceService,
-    ModelSelection,
-)
+from ai_engine.classification.inference import ModelResolutionError
 from ai_engine.classification.preprocessing import ClassificationEstimatorConfig
 from mlops.mlflow.registry import promote_model, register_run_model
 from mlops.mlflow.serving import (
-    ModelResolutionError,
-    predict_resolved_model,
     resolve_classification_model,
 )
 from scripts.synthetic_classification_baseline import (
     MODEL_CONFIG,
+    SPLIT_CONFIGURATION,
     create_synthetic_splits,
 )
 
@@ -57,7 +54,29 @@ def test_register_synthetic_candidate_preserves_pipeline_and_metadata(
         tracking=False,
     )
     predictions_before = result.model.predict(validation.texts).tolist()
-    run_id = log_classification_result(result, log_model=True)
+    dataset_fingerprint = result.dataset_fingerprint
+    run_id = log_classification_result(
+        result,
+        log_model=True,
+        protocol_metadata={
+            "dataset_fingerprint": dataset_fingerprint,
+            "fingerprint_algorithm": "sha256",
+            "fingerprint_scope": ["train", "validation"],
+            "split_configuration": SPLIT_CONFIGURATION,
+            "candidate_model_families": ["LinearSVC"],
+            "training_protocol": "single configured estimator; no model selection",
+        },
+    )
+    logged_protocol_path = MlflowClient(tracking_uri=tracking_uri).download_artifacts(
+        run_id, "configuration/classification_protocol.json"
+    )
+    logged_protocol = json.loads(
+        Path(logged_protocol_path).read_text(encoding="utf-8")
+    )
+    assert logged_protocol["reproducibility"]["fingerprint_scope"] == [
+        "train",
+        "validation",
+    ]
 
     model_name = "test-acss-synthetic-classification"
     # A zero floor satisfies the Registry API in this synthetic-only exercise;
@@ -82,12 +101,8 @@ def test_register_synthetic_candidate_preserves_pipeline_and_metadata(
     assert register_run_model(
         run_id, model_name, minimums={"f1_macro": 0.0}
     ) == version
-    promote_model(
-        model_name,
-        version,
-        minimums={"f1_macro": 0.0},
-        alias="candidate",
-    )
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
+        promote_model(model_name, version, minimums={"f1_macro": 0.0})
 
     client = MlflowClient(tracking_uri=tracking_uri)
     registered = client.get_model_version(model_name, str(version))
@@ -95,15 +110,20 @@ def test_register_synthetic_candidate_preserves_pipeline_and_metadata(
     assert registered.tags["acss.task"] == "multilingual_type"
     assert registered.tags["acss.dataset.provenance"] == "synthetic"
     assert registered.tags["acss.dataset.version"] == "synthetic-v1"
+    assert registered.tags["acss.dataset.fingerprint"] == dataset_fingerprint
     assert registered.tags["acss.model.family"] == "LinearSVC"
     assert registered.tags["acss.anonymizer.version"] == "1.0.0"
     assert registered.tags["acss.source_run_id"] == run_id
     assert registered.tags["acss.code.version"] == result.code_version
     assert registered.tags["acss.code.state"] == result.code_state
-    assert registered.tags["acss.lifecycle_state"] == "Staging"
-    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(
-        version
+    assert registered.tags["acss.code.fingerprint"] == (
+        result.working_tree_fingerprint or "unavailable"
     )
+    assert registered.tags["acss.code.fingerprint.complete"] == str(
+        result.code_fingerprint_complete
+    ).lower()
+    assert registered.tags["acss.lifecycle_state"] == "Staging"
+    assert "candidate" not in registered.aliases
     assert "champion" not in registered.aliases
 
     loaded = mlflow.sklearn.load_model(f"models:/{model_name}/{version}")
@@ -111,32 +131,8 @@ def test_register_synthetic_candidate_preserves_pipeline_and_metadata(
     assert loaded.predict(validation.texts).tolist() == predictions_before
     with pytest.raises(ModelResolutionError, match="explicit test-only opt-in"):
         resolve_classification_model(model_name, version=version)
-    resolved = resolve_classification_model(
-        model_name, alias="candidate", allow_synthetic=True
-    )
-    assert resolved.version == str(version)
-    assert resolved.source_run_id == run_id
-    assert resolved.provenance == "synthetic"
-    assert resolved.anonymizer_version == "1.0.0"
-    assert predict_resolved_model(resolved, validation.texts[0]) == predictions_before[0]
-    inference = ClassificationInferenceService(
-        lambda selection: resolve_classification_model(
-            selection.model_name,
-            version=selection.version,
-            alias=selection.alias,
-            allow_synthetic=True,
-        ),
-        allowed_provenance={"synthetic"},
-    )
-    selection = ModelSelection(model_name, alias="candidate")
-    response = inference.predict(selection, validation.texts[0])
-    batch_response = inference.predict_batch(selection, validation.texts[:3])
-    assert response.prediction == predictions_before[0]
-    assert response.model_version == str(version)
-    assert response.source_run_id == run_id
-    assert response.dataset_provenance == "synthetic"
-    assert response.anonymizer_version == "1.0.0"
-    assert batch_response.predictions == tuple(predictions_before[:3])
+    with pytest.raises(ModelResolutionError, match="confidence semantics"):
+        resolve_classification_model(model_name, version=version, allow_synthetic=True)
 
     unsafe_artifact = tmp_path / "unsafe-model"
     unsafe_artifact.mkdir()
@@ -167,7 +163,7 @@ def test_register_synthetic_candidate_preserves_pipeline_and_metadata(
             "load_model",
             lambda *_args, **_kwargs: pytest.fail("unsafe artifact must not be loaded"),
         )
-        with pytest.raises(ModelResolutionError, match="unapproved skops trust policy"):
+        with pytest.raises(ModelResolutionError, match="confidence semantics"):
             resolve_classification_model(
                 model_name, version=version, allow_synthetic=True
             )
@@ -309,28 +305,25 @@ def test_champion_requires_non_synthetic_source_and_human_approval_record(
     monkeypatch.setattr(registry, "_get_alias_version", lambda *_args: None)
     monkeypatch.setattr(registry, "_sync_lifecycle_tags", lambda *_args: None)
 
-    with pytest.raises(ValueError, match="Synthetic models cannot be promoted"):
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
         promote_model("test-classifier", 1, minimums={"f1_macro": 0.0}, alias="champion")
 
     version.tags["acss.dataset.provenance"] = "controlled-test"
-    with pytest.raises(ValueError, match="human approval record"):
-        promote_model("test-classifier", 1, minimums={"f1_macro": 0.0}, alias="champion")
-
-    promote_model(
-        "test-classifier",
-        1,
-        minimums={"f1_macro": 0.0},
-        alias="champion",
-        approval_record="test-only-not-a-real-approval",
-    )
-    assert version.tags["acss.approval.record"] == "test-only-not-a-real-approval"
-    assert version.aliases == {"champion": "1"}
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
+        promote_model(
+            "test-classifier", 1, minimums={"f1_macro": 0.0},
+            alias="champion", approval_record="test-only-not-a-real-approval",
+        )
+    assert not getattr(version, "aliases", {})
 
 
 def test_rollback_records_reason_without_overwriting_model_history(monkeypatch):
     import mlops.mlflow.registry as registry
 
     version = type("Version", (), {"name": "test-classifier", "version": "1", "tags": {}})()
+    version.tags["acss.promotion.history.prior.completed"] = json.dumps(
+        {"action": "promotion", "alias": "champion", "status": "COMPLETED"}
+    )
     calls = []
 
     class Client:
@@ -371,6 +364,9 @@ def test_rollback_retries_after_partial_alias_update_without_losing_history(monk
     import mlops.mlflow.registry as registry
 
     target = type("Version", (), {"name": "test-classifier", "version": "1", "tags": {}})()
+    target.tags["acss.promotion.history.prior.completed"] = json.dumps(
+        {"action": "promotion", "alias": "champion", "status": "COMPLETED"}
+    )
     aliases = {"champion": "2", "candidate": "3"}
     history = ["1", "2", "3"]
     sync_attempts = 0

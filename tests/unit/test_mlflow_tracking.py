@@ -105,21 +105,16 @@ def test_registry_registration_alias_validation_and_rollback(monkeypatch, tmp_pa
     version_one = register_run_model(
         run_id, model_name, minimums={"f1_macro": 0.0}
     )
-    promote_model(
-        model_name,
-        version_one,
-        minimums={"f1_macro": 0.0},
-        alias="candidate",
-    )
     candidate_one = client.get_model_version(model_name, str(version_one))
-    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_one)
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
+        promote_model(model_name, version_one, minimums={"f1_macro": 0.0})
     assert candidate_one.tags["acss.dataset.provenance"] == "synthetic"
     assert candidate_one.tags["acss.dataset.version"] == "synthetic-v1"
     assert candidate_one.tags["acss.model.family"] == "LogisticRegression"
     assert candidate_one.tags["acss.anonymizer.version"] == "1.0.0"
     assert candidate_one.tags["acss.source_run_id"] == run_id
     assert "champion" not in candidate_one.aliases
-    with pytest.raises(ValueError, match="Synthetic models cannot be promoted"):
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
         promote_model(
             model_name,
             version_one,
@@ -138,26 +133,21 @@ def test_registry_registration_alias_validation_and_rollback(monkeypatch, tmp_pa
     version_two = register_run_model(
         run_id_two, model_name, minimums={"f1_macro": 0.0}
     )
-    with pytest.raises(ValueError, match="below required minimum"):
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
         promote_model(
             model_name,
             version_two,
             minimums={"f1_macro": 0.95},
             alias="candidate",
         )
-    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_one)
-
-    promote_model(
-        model_name,
-        version_two,
-        minimums={"f1_macro": 0.0},
-        alias="candidate",
-    )
-    assert str(client.get_model_version_by_alias(model_name, "candidate").version) == str(version_two)
-    assert client.get_model_version(model_name, str(version_one)).tags["acss.lifecycle_state"] == "Archived"
+    with pytest.raises(RuntimeError, match="controlled promotion API"):
+        promote_model(model_name, version_two, minimums={"f1_macro": 0.0})
+    with pytest.raises(Exception):
+        client.get_model_version_by_alias(model_name, "candidate")
+    assert client.get_model_version(model_name, str(version_one)).tags["acss.lifecycle_state"] == "Staging"
     assert client.get_model_version(model_name, str(version_two)).tags["acss.lifecycle_state"] == "Staging"
 
-    with pytest.raises(ValueError, match="no champion alias"):
+    with pytest.raises(ValueError, match="no recorded successful champion promotion"):
         rollback_champion(model_name, version_one, reason="no champion was assigned")
 
 

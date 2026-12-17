@@ -24,9 +24,11 @@ flowchart LR
     K --> J
 ```
 
-The synthetic demonstration stops at `candidate`. There is no training hook,
-service call, or tracking adapter that automatically registers or promotes a
-model.
+The synthetic tracking script registers the selected run without assigning an
+alias. It has no training hook, service call, or tracking adapter that
+automatically registers or promotes a model. A historical synthetic Registry
+version may retain its previously assigned candidate alias; Chapter 35 does
+not rewrite that Registry history.
 
 ## Audited Registry behavior
 
@@ -45,12 +47,14 @@ source-run provenance. A missing logged model fails before registration.
 
 ### Candidate and champion aliases
 
-`promote_model` is an explicit operation. It rechecks the stored validation
-metrics before assigning either allowed alias: `candidate` or `champion`.
-Candidate assignment does not require a production approval record; it remains
-a review state and synthetic runs are clearly tagged as synthetic.
+The legacy `promote_model` entry point now fails closed. Alias changes must use
+`mlops.mlflow.promotion.promote_approved_version`, which binds an explicit
+human decision to one exact model version, final evaluation run, dataset/code/
+protocol fingerprints, target alias, and previous alias version. The API
+rechecks the Chapter 34 gate and Registry/run metadata before changing either
+allowed alias. Synthetic provenance is barred from `champion`.
 
-Champion assignment now requires all of the following:
+Champion assignment through the controlled API requires all of the following:
 
 - Source-run and registered-version provenance are present and match.
 - Provenance is not `synthetic`.
@@ -75,7 +79,11 @@ alias changed while some metadata is stale; this should be addressed before
 production use.
 
 Registry operations surface MLflow and validation exceptions rather than
-reporting success after a failed request. Registration can still leave a
+reporting success after a failed request. Chapter 35 records append-only
+decision and transition history tags, but MLflow does not make alias and tag
+operations transactional. A failed transition can therefore leave partial or
+unknown state; inspect the exact version's history and current alias before a
+retry. Registration can still leave a
 partially tagged registered version if a backend error occurs after MLflow
 creates the version; automated compensation is not implemented.
 
@@ -136,15 +144,17 @@ quality threshold.
 ## Tests and remaining limitations
 
 Synthetic tests cover logging the complete pipeline, registration on SQLite,
-provenance tags, candidate alias assignment, model reload and prediction
-equivalence, synthetic champion rejection, approval-reference requirements,
-rollback behavior, and missing-model/threshold failures. The positive
-champion-approval test uses an in-memory mock reference explicitly marked as
-test-only; it does not create or imply a real approval or model promotion.
+provenance tags, registration without automatic alias assignment, model reload
+and prediction equivalence, synthetic champion rejection, controlled approval
+bindings, rollback history, and missing-model/threshold failures. Chapter 35
+promotion tests use in-memory clients; they do not create a real approval,
+change a shared Registry alias, or imply business approval.
 
 Remaining limitations:
 
-- Approval references are recorded but not independently authenticated.
+- Approval records are explicit, immutable-in-intent metadata bound to a
+  version and evaluation, but the repository cannot authenticate the person
+  or verify an external approval system.
 - Metric minimums are caller-supplied; no ACSS production thresholds are
   approved. Synthetic metrics cannot serve as business gates.
 - No production authorization service, audit workflow, or multi-party

@@ -1,0 +1,52 @@
+{
+  "chapter": "46",
+  "generated_from": "docs/mlops/chapter45_acceptance_report.json and docs/mlops/chapter44_model_recovery_report.json",
+  "read_only": true,
+  "real_registry_mutation_performed": false,
+  "authorization_status": "NOT_AUTHORIZED",
+  "acceptance_report": {
+    "reference": "chapter45-acceptance-report",
+    "summary": {
+      "ACCEPTED": 0,
+      "BLOCKED": 2,
+      "NEEDS_REVIEW": 0,
+      "REJECTED": 1
+    },
+    "candidates": [
+      {
+        "candidate_id": "A — Chapter 28 Word + Char TF-IDF / LinearSVC",
+        "status": "REJECTED"
+      },
+      {
+        "candidate_id": "B — Chapter 33 sigmoid-calibrated LinearSVC",
+        "status": "BLOCKED"
+      },
+      {
+        "candidate_id": "C — Chapter 29 XLM-R",
+        "status": "BLOCKED"
+      }
+    ]
+  },
+  "eligible_candidates": [],
+  "candidate_model_name": null,
+  "candidate_model_version": null,
+  "current_champion": {
+    "model_name": null,
+    "model_version": null,
+    "source": "Chapter 44/45 evidence: the active local Registry has 0 registered models and no champion alias; no live Registry query or mutation was performed in Chapter 46"
+  },
+  "proposed_alias_change": null,
+  "rollback_plan": {
+    "available": false,
+    "reason": "No promotion occurred, so there is no previous champion to restore. If a future authorized promotion displaces an existing champion, its concrete version is recorded in the audit report and a later explicit authorization can restore that exact older READY version.",
+    "checks_required": [
+      "target version exists and is READY",
+      "target has a completed champion promotion",
+      "target artifact hash verified",
+      "target compatibility verified",
+      "explicit human authorization",
+      "no model version is deleted"
+    ]
+  },
+  "confirmation": "Stopped before modifying the real Registry. Explicit user authorization is required for any real promotion or rollback."
+}

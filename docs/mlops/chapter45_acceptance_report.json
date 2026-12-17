@@ -1,0 +1,249 @@
+{
+  "comparison": {
+    "comparable_ids": [],
+    "excluded": [
+      {
+        "candidate_id": "A \u2014 Chapter 28 Word + Char TF-IDF / LinearSVC",
+        "reasons": [
+          "no frozen final-test evaluation record is available"
+        ]
+      },
+      {
+        "candidate_id": "B \u2014 Chapter 33 sigmoid-calibrated LinearSVC",
+        "reasons": [
+          "no frozen final-test evaluation record is available"
+        ]
+      },
+      {
+        "candidate_id": "C \u2014 Chapter 29 XLM-R",
+        "reasons": [
+          "no test metrics are available",
+          "no frozen final-test evaluation record is available",
+          "no dataset/protocol provenance supports comparison"
+        ]
+      }
+    ],
+    "reference_key": null,
+    "winner_declared": false
+  },
+  "promotion_performed": false,
+  "reports": [
+    {
+      "business_accepted": null,
+      "business_reasons": [],
+      "candidate_id": "A \u2014 Chapter 28 Word + Char TF-IDF / LinearSVC",
+      "comparability_key": {
+        "dataset_fingerprint": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+        "dataset_version": "kaggle-v8-derived-splits-v1",
+        "evaluation_split": "test",
+        "task": "multilingual_type"
+      },
+      "findings": [
+        {
+          "category": "business",
+          "code": "BUSINESS_THRESHOLDS_MISSING",
+          "detail": "At least one explicitly approved metric minimum is required",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "artifact",
+          "code": "EXPECTED_HASH_MISSING",
+          "detail": "no expected artifact SHA-256 was supplied by the evidence record",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "artifact",
+          "code": "UNTRUSTED_ARTIFACT_FORMAT",
+          "detail": "artifact format 'joblib' is outside the trusted allowlist",
+          "severity": "REJECTION"
+        },
+        {
+          "category": "contract",
+          "code": "MODEL_SIGNATURE_MISSING",
+          "detail": "no verified model signature is available for the input/output contract",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "preprocessing",
+          "code": "PREPROCESSING_NOT_CHECKED",
+          "detail": "no expected preprocessing contract was supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "dependencies",
+          "code": "DEPENDENCIES_NOT_CHECKED",
+          "detail": "no expected dependency versions were supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "evaluation",
+          "code": "FROZEN_EVALUATION_MISSING",
+          "detail": "no frozen final-test evaluation record with provenance is available",
+          "severity": "BLOCKER"
+        }
+      ],
+      "missing_evidence": [
+        "caller-supplied approved metric thresholds",
+        "expected artifact SHA-256",
+        "model signature",
+        "model input example",
+        "frozen final-test evaluation record",
+        "per-class precision/recall/F1",
+        "confusion matrix",
+        "calibration diagnostics",
+        "operational measurement: load_time_seconds",
+        "operational measurement: inference_latency_ms",
+        "operational measurement: memory_mb",
+        "documented error behavior"
+      ],
+      "status": "REJECTED"
+    },
+    {
+      "business_accepted": null,
+      "business_reasons": [],
+      "candidate_id": "B \u2014 Chapter 33 sigmoid-calibrated LinearSVC",
+      "comparability_key": {
+        "dataset_fingerprint": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+        "dataset_version": "kaggle-v8-derived-splits-v1",
+        "evaluation_split": "test",
+        "protocol_fingerprint": "sha256:287d9b7498c7e130da2f730e752f01f1c26d354dfd910bd230201403f86de9b0",
+        "task": "multilingual_type"
+      },
+      "findings": [
+        {
+          "category": "business",
+          "code": "BUSINESS_THRESHOLDS_MISSING",
+          "detail": "At least one explicitly approved metric minimum is required",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "contract",
+          "code": "MODEL_SIGNATURE_MISSING",
+          "detail": "no verified model signature is available for the input/output contract",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "preprocessing",
+          "code": "PREPROCESSING_NOT_CHECKED",
+          "detail": "no expected preprocessing contract was supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "dependencies",
+          "code": "DEPENDENCIES_NOT_CHECKED",
+          "detail": "no expected dependency versions were supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "evaluation",
+          "code": "FROZEN_EVALUATION_MISSING",
+          "detail": "no frozen final-test evaluation record with provenance is available",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "quality",
+          "code": "CALIBRATION_DIAGNOSTICS_MISSING",
+          "detail": "probabilities are exposed but no log-loss/Brier calibration diagnostics are available for review",
+          "severity": "REVIEW"
+        },
+        {
+          "category": "data_integrity",
+          "code": "DOCUMENTED_ONLY_METRICS",
+          "detail": "some metrics are documentation-only and are not verified measurements: test_log_loss, test_brier_multiclass, test_ece_top_label",
+          "severity": "REVIEW"
+        }
+      ],
+      "missing_evidence": [
+        "caller-supplied approved metric thresholds",
+        "model signature",
+        "model input example",
+        "frozen final-test evaluation record",
+        "per-class precision/recall/F1",
+        "confusion matrix",
+        "calibration diagnostics",
+        "operational measurement: load_time_seconds",
+        "operational measurement: inference_latency_ms",
+        "operational measurement: memory_mb",
+        "documented error behavior"
+      ],
+      "status": "BLOCKED"
+    },
+    {
+      "business_accepted": null,
+      "business_reasons": [],
+      "candidate_id": "C \u2014 Chapter 29 XLM-R",
+      "comparability_key": {},
+      "findings": [
+        {
+          "category": "business",
+          "code": "BUSINESS_THRESHOLDS_MISSING",
+          "detail": "At least one explicitly approved metric minimum is required",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "artifact",
+          "code": "ARTIFACT_UNAVAILABLE",
+          "detail": "the candidate model artifact is not available for verification",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "contract",
+          "code": "MODEL_SIGNATURE_MISSING",
+          "detail": "no verified model signature is available for the input/output contract",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "preprocessing",
+          "code": "PREPROCESSING_NOT_CHECKED",
+          "detail": "no expected preprocessing contract was supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "dependencies",
+          "code": "DEPENDENCIES_NOT_CHECKED",
+          "detail": "no expected dependency versions were supplied; compatibility not checked",
+          "severity": "INFO"
+        },
+        {
+          "category": "metrics",
+          "code": "REQUIRED_METRICS_MISSING",
+          "detail": "missing required test metrics: accuracy, precision_macro, recall_macro, f1_macro, f1_weighted",
+          "severity": "BLOCKER"
+        },
+        {
+          "category": "data_integrity",
+          "code": "EVALUATION_NOT_MLFLOW_VERIFIED",
+          "detail": "evaluation results were not verified against an MLflow record",
+          "severity": "REVIEW"
+        },
+        {
+          "category": "data_integrity",
+          "code": "COMPARABILITY_KEY_MISSING",
+          "detail": "no dataset/protocol provenance is available to compare this evaluation",
+          "severity": "INFO"
+        }
+      ],
+      "missing_evidence": [
+        "caller-supplied approved metric thresholds",
+        "model artifact",
+        "model signature",
+        "model input example",
+        "required test metrics: accuracy, precision_macro, recall_macro, f1_macro, f1_weighted",
+        "per-class precision/recall/F1",
+        "confusion matrix",
+        "calibration diagnostics",
+        "operational measurement: load_time_seconds",
+        "operational measurement: inference_latency_ms",
+        "operational measurement: memory_mb",
+        "documented error behavior"
+      ],
+      "status": "BLOCKED"
+    }
+  ],
+  "summary": {
+    "ACCEPTED": 0,
+    "BLOCKED": 2,
+    "NEEDS_REVIEW": 0,
+    "REJECTED": 1
+  }
+}

@@ -1,0 +1,2222 @@
+{
+  "report_version": 1,
+  "generated_at_utc": "2026-12-16T00:57:35.818788+00:00",
+  "scope": "read-only recovery; no training, model registration, promotion, alias mutation, or deployment",
+  "active_tracking_server": {
+    "tracking_uri": "http://127.0.0.1:5000",
+    "experiments": [
+      {
+        "experiment_id": "0",
+        "name": "Default",
+        "lifecycle_stage": "active",
+        "run_count": 0
+      },
+      {
+        "experiment_id": "1",
+        "name": "acss-auto-triage",
+        "lifecycle_stage": "active",
+        "run_count": 1
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "87953eea1a234875aa39d469c2c09e70",
+        "experiment_id": "1",
+        "experiment_name": "acss-auto-triage",
+        "start_time_ms": 1794170688215,
+        "end_time_ms": 1794170693942,
+        "status": "FINISHED",
+        "artifact_uri": "mlflow-artifacts:/1/87953eea1a234875aa39d469c2c09e70/artifacts",
+        "params": {
+          "dataset_version": "scikit-learn bundled Iris dataset; demo only",
+          "max_iter": "200",
+          "model_name": "LogisticRegression",
+          "random_state": "42",
+          "test_size": "0.2",
+          "training_configuration": "{\"purpose\": \"mlflow-smoke-demo\", \"stratify\": true}"
+        },
+        "metrics": {
+          "accuracy": 0.9666666666666667,
+          "f1_macro": 0.9665831244778612,
+          "f1_weighted": 0.9665831244778613,
+          "precision_macro": 0.9696969696969697,
+          "recall_macro": 0.9666666666666667,
+          "training_duration_seconds": 0.03163999999924272
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.model_scope": "demonstration-only",
+          "mlflow.runName": "demo-iris-logistic-regression",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "ff64093a5d1e89513ded267ad1ee3572eba5c0b8",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "evaluation/classification_results.json",
+            "available": true,
+            "size_bytes": 1075,
+            "sha256": "e633d5df3f500bb7073080fc3632c3ed1ca69f4095af50b3a42afea350d0451d",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      }
+    ],
+    "registry": {
+      "models": [],
+      "read_only": true
+    }
+  },
+  "chapter28_store": {
+    "available": true,
+    "database_path": "D:\\acss\\ACSS-local-experiments\\multilingual_tickets_v8\\model_improvement\\mlflow_store\\mlflow.db",
+    "experiments": [
+      {
+        "experiment_id": "0",
+        "name": "Default"
+      },
+      {
+        "experiment_id": "1",
+        "name": "acss-classification-improvement-ch28"
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "b47949bdf2084231b4684a9a8ab127e8",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-baseline_word_balanced",
+        "start_time_ms": 1795439414961,
+        "end_time_ms": 1795439415117,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/b47949bdf2084231b4684a9a8ab127e8/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"class_weight\": \"balanced\", \"experiment\": \"baseline\", \"features\": \"word\", \"max_features\": 50000, \"max_iter\": 1000, \"min_df\": 2, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.591073600051459",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6333333333333333,
+          "validation_f1_macro": 0.6074942719949408,
+          "validation_f1_weighted": 0.6156857352537864,
+          "validation_precision_macro": 0.6394104182378704,
+          "validation_precision_weighted": 0.6223102978340544,
+          "validation_recall_macro": 0.6018163841474915,
+          "validation_recall_weighted": 0.6333333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-baseline_word_balanced",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2343,
+            "sha256": "495e1335ef79ef1d36c05d7a1001db67982c942f7694dabe59801cf20c3ca317",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "79fc0dff07684a2fa19eeda75152a068",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-class_weight_none",
+        "start_time_ms": 1795439415170,
+        "end_time_ms": 1795439415285,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/79fc0dff07684a2fa19eeda75152a068/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"class_weight\": null, \"experiment\": \"A_class_weight\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.71363749995362",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6433333333333333,
+          "validation_f1_macro": 0.6090728420876198,
+          "validation_f1_weighted": 0.618204495560077,
+          "validation_precision_macro": 0.6666611858954659,
+          "validation_precision_weighted": 0.6383391245108283,
+          "validation_recall_macro": 0.6012286538884698,
+          "validation_recall_weighted": 0.6433333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-class_weight_none",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2342,
+            "sha256": "aead32fe41da24990c4b01603714a141f2d9f8d672acdb7033249e6a0ee8c19b",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "feffb9ae37c04948b2989e9607e13a80",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-word_max_features_25000",
+        "start_time_ms": 1795439415330,
+        "end_time_ms": 1795439415434,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/feffb9ae37c04948b2989e9607e13a80/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"class_weight\": \"balanced\", \"experiment\": \"B_tfidf\", \"features\": \"word\", \"max_features\": 25000, \"max_iter\": 1000, \"min_df\": 2, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.7461213000351563",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.635,
+          "validation_f1_macro": 0.6092810048343742,
+          "validation_f1_weighted": 0.6183054204945007,
+          "validation_precision_macro": 0.6341116107459933,
+          "validation_precision_weighted": 0.6218589876628617,
+          "validation_recall_macro": 0.6055644293034075,
+          "validation_recall_weighted": 0.635
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-word_max_features_25000",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2291,
+            "sha256": "5f8433b2d78a794ecdd6cd5f97eaaa2290b0076816578fb014602b3a4854f125",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "c08bf20b4f094f7cae757ec30876213a",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-word_min_df_3",
+        "start_time_ms": 1795439415482,
+        "end_time_ms": 1795439415589,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/c08bf20b4f094f7cae757ec30876213a/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"class_weight\": \"balanced\", \"experiment\": \"B_tfidf\", \"features\": \"word\", \"max_features\": 50000, \"max_iter\": 1000, \"min_df\": 3, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.483134899986908",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6383333333333333,
+          "validation_f1_macro": 0.6153179669323783,
+          "validation_f1_weighted": 0.6216200945503366,
+          "validation_precision_macro": 0.6379290732686518,
+          "validation_precision_weighted": 0.6247745065239211,
+          "validation_recall_macro": 0.6131401868791652,
+          "validation_recall_weighted": 0.6383333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-word_min_df_3",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2363,
+            "sha256": "7d3cf64c8897067b74e123d9f215de30138db0b41db596533c91a4ca9b896c2d",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "c06eca7f223d4dde82f15c4e8babf773",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-char_only_3_5",
+        "start_time_ms": 1795439415635,
+        "end_time_ms": 1795439415742,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/c06eca7f223d4dde82f15c4e8babf773/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"char_wb\", \"max_features\": 50000, \"max_iter\": 1000, \"min_df\": 2, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "10.933802000014111",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6166666666666667,
+          "validation_f1_macro": 0.6074908947990654,
+          "validation_f1_weighted": 0.6077839777717208,
+          "validation_precision_macro": 0.6187682720453219,
+          "validation_precision_weighted": 0.6044607768511283,
+          "validation_recall_macro": 0.602558193449013,
+          "validation_recall_weighted": 0.6166666666666667
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-char_only_3_5",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2333,
+            "sha256": "71c092fc00c98e0350c1e5dcb8082d1e291075e1938b36f2b444c7d613db067d",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "a9e270c355084c278ffe3011fee9a99a",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-word_char_3_5",
+        "start_time_ms": 1795439415790,
+        "end_time_ms": 1795440049294,
+        "status": "FAILED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/a9e270c355084c278ffe3011fee9a99a/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"word+char_wb\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42, \"word_ngram_range\": [1, 2]}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "14.039491200004704",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "test_accuracy": 0.6533333333333333,
+          "test_f1_macro": 0.6324058488613172,
+          "test_f1_weighted": 0.6460239420066621,
+          "test_precision_macro": 0.6416320972744451,
+          "test_precision_weighted": 0.6434068071344622,
+          "test_recall_macro": 0.6279533172835096,
+          "test_recall_weighted": 0.6533333333333333,
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6239026128897718,
+          "validation_f1_weighted": 0.6271168346494708,
+          "validation_precision_macro": 0.6467654021510404,
+          "validation_precision_weighted": 0.628236458576884,
+          "validation_recall_macro": 0.6165633742770024,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "evaluation",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "true",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-word_char_3_5",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "c36de0f6625aeb959753e49630ca4d46e4827773e326f6e1478a27743848f544",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 2281,
+            "sha256": "43e2ea6919c8d32d5161b196e23f01a1c29abb92252722220ee1283c9b2987d7",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "e569d0034b804a1e9433105cad0460f6",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_0_1",
+        "start_time_ms": 1795440048964,
+        "end_time_ms": 1795440049117,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/e569d0034b804a1e9433105cad0460f6/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 0.1, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.3171963000204414",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6083333333333333,
+          "validation_f1_macro": 0.5718457560538536,
+          "validation_f1_weighted": 0.5847361425837012,
+          "validation_precision_macro": 0.5920203127418826,
+          "validation_precision_weighted": 0.5829535367656583,
+          "validation_recall_macro": 0.5743478777662517,
+          "validation_recall_weighted": 0.6083333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_0_1",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1306,
+            "sha256": "3cafcb851c2cf4c23d434858213c634262a75a8c2378ba24cb070028298a33a5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "e9c360f664624a73ac7add1228ffa18e",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_10",
+        "start_time_ms": 1795440049175,
+        "end_time_ms": 1795440049281,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/e9c360f664624a73ac7add1228ffa18e/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 10.0, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "4.212715000030585",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6168880434496022,
+          "validation_f1_weighted": 0.625380828006364,
+          "validation_precision_macro": 0.651671246992476,
+          "validation_precision_weighted": 0.6339567758101278,
+          "validation_recall_macro": 0.6073163232428015,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_10",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1271,
+            "sha256": "c75a374f23dff33feba558532747f00b435ea58f6026c0569f23271510c6586c",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "32ae7e568eb64d66a87233dd5d1ca255",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-word_char_3_5",
+        "start_time_ms": 1795440049335,
+        "end_time_ms": 1795440049475,
+        "status": "FAILED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/32ae7e568eb64d66a87233dd5d1ca255/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"word+char_wb\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42, \"word_ngram_range\": [1, 2]}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "14.039491200004704",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "test_accuracy": 0.6533333333333333,
+          "test_f1_macro": 0.6324058488613172,
+          "test_f1_weighted": 0.6460239420066621,
+          "test_precision_macro": 0.6416320972744451,
+          "test_precision_weighted": 0.6434068071344622,
+          "test_recall_macro": 0.6279533172835096,
+          "test_recall_weighted": 0.6533333333333333,
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6239026128897718,
+          "validation_f1_weighted": 0.6271168346494708,
+          "validation_precision_macro": 0.6467654021510404,
+          "validation_precision_weighted": 0.628236458576884,
+          "validation_recall_macro": 0.6165633742770024,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "true",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-word_char_3_5",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/final_test.json",
+            "available": true,
+            "size_bytes": 2361,
+            "sha256": "8572de8946f62d0c15a4a71de46ec3158d006dcb41859d49d62d971a62b350bb",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1258,
+            "sha256": "6639118361b527a3137a6d31260529806667e6862ab304126e08a2d3389bdf2e",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "8726196db64048749b738bbb1f21fc8b",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_0_1",
+        "start_time_ms": 1795440090442,
+        "end_time_ms": 1795440090554,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/8726196db64048749b738bbb1f21fc8b/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 0.1, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.3171963000204414",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6083333333333333,
+          "validation_f1_macro": 0.5718457560538536,
+          "validation_f1_weighted": 0.5847361425837012,
+          "validation_precision_macro": 0.5920203127418826,
+          "validation_precision_weighted": 0.5829535367656583,
+          "validation_recall_macro": 0.5743478777662517,
+          "validation_recall_weighted": 0.6083333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_0_1",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1306,
+            "sha256": "3cafcb851c2cf4c23d434858213c634262a75a8c2378ba24cb070028298a33a5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "b5b9145ff997429c945a9af857eccbc7",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_10",
+        "start_time_ms": 1795440090596,
+        "end_time_ms": 1795440090679,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/b5b9145ff997429c945a9af857eccbc7/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 10.0, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "4.212715000030585",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6168880434496022,
+          "validation_f1_weighted": 0.625380828006364,
+          "validation_precision_macro": 0.651671246992476,
+          "validation_precision_weighted": 0.6339567758101278,
+          "validation_recall_macro": 0.6073163232428015,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_10",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1271,
+            "sha256": "c75a374f23dff33feba558532747f00b435ea58f6026c0569f23271510c6586c",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "1b84ff40e1464daa870935a2ab62d94b",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-word_char_3_5",
+        "start_time_ms": 1795440090714,
+        "end_time_ms": 1795440090866,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/1b84ff40e1464daa870935a2ab62d94b/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"word+char_wb\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42, \"word_ngram_range\": [1, 2]}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "14.039491200004704",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "test_accuracy": 0.6533333333333333,
+          "test_f1_macro": 0.6324058488613172,
+          "test_f1_weighted": 0.6460239420066621,
+          "test_precision_macro": 0.6416320972744451,
+          "test_precision_weighted": 0.6434068071344622,
+          "test_recall_macro": 0.6279533172835096,
+          "test_recall_weighted": 0.6533333333333333,
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6239026128897718,
+          "validation_f1_weighted": 0.6271168346494708,
+          "validation_precision_macro": 0.6467654021510404,
+          "validation_precision_weighted": 0.628236458576884,
+          "validation_recall_macro": 0.6165633742770024,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "true",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-word_char_3_5",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/error_analysis.json",
+            "available": true,
+            "size_bytes": 25571,
+            "sha256": "e378b04e07bc32495f395e2b4400f7f43be7a31cfecd4b80c801e949e941d9a5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/final_test.json",
+            "available": true,
+            "size_bytes": 2361,
+            "sha256": "8572de8946f62d0c15a4a71de46ec3158d006dcb41859d49d62d971a62b350bb",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1258,
+            "sha256": "6639118361b527a3137a6d31260529806667e6862ab304126e08a2d3389bdf2e",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "selected_model/selected_pipeline.joblib",
+            "available": true,
+            "size_bytes": 6435880,
+            "sha256": "d4c0818f0be040b731962ab3097d9d57255bc9742f113301f18321ee51387fe5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "2477a130492940c4aa76eced6767f221",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-char-language-analysis",
+        "start_time_ms": 1795440498383,
+        "end_time_ms": 1795440498514,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/2477a130492940c4aa76eced6767f221/artifacts",
+        "params": {
+          "configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"char_wb\", \"max_features\": 50000, \"max_iter\": 1000, \"min_df\": 2, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "de_baseline_f1_macro": 0.6091963842357544,
+          "de_char_only_delta_f1_macro": -0.028956504175784437,
+          "de_char_only_f1_macro": 0.58023988005997,
+          "en_baseline_f1_macro": 0.6446578111002804,
+          "en_char_only_delta_f1_macro": -0.01850508955282204,
+          "en_char_only_f1_macro": 0.6261527215474584,
+          "es_baseline_f1_macro": 0.6233929062806147,
+          "es_char_only_delta_f1_macro": 0.04301436208696918,
+          "es_char_only_f1_macro": 0.6664072683675839,
+          "fr_baseline_f1_macro": 0.550719094247246,
+          "fr_char_only_delta_f1_macro": -0.005876436904588611,
+          "fr_char_only_f1_macro": 0.5448426573426574,
+          "pt_baseline_f1_macro": 0.5132242187036707,
+          "pt_char_only_delta_f1_macro": 0.03097988800043594,
+          "pt_char_only_f1_macro": 0.5442041067041067
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "evaluation",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-char-language-analysis",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "evaluation/character_language_analysis.json",
+            "available": true,
+            "size_bytes": 5847,
+            "sha256": "8dc745d188749cf34ded85b3eb8a28fd8235f13ed3442a8f923799fc4fc1660d",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "e4e0e4c8604b4f01959cd36efc80820b",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_0_1",
+        "start_time_ms": 1795440763087,
+        "end_time_ms": 1795440763138,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/e4e0e4c8604b4f01959cd36efc80820b/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 0.1, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "3.3171963000204414",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.6083333333333333,
+          "validation_f1_macro": 0.5718457560538536,
+          "validation_f1_weighted": 0.5847361425837012,
+          "validation_precision_macro": 0.5920203127418826,
+          "validation_precision_weighted": 0.5829535367656583,
+          "validation_recall_macro": 0.5743478777662517,
+          "validation_recall_weighted": 0.6083333333333333
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_0_1",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1306,
+            "sha256": "3cafcb851c2cf4c23d434858213c634262a75a8c2378ba24cb070028298a33a5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "ca9a15a088d949068fc52301a132ce4c",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-linear_svc_c_10",
+        "start_time_ms": 1795440763150,
+        "end_time_ms": 1795440763177,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/ca9a15a088d949068fc52301a132ce4c/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 10.0, \"class_weight\": \"balanced\", \"experiment\": \"D_regularization\", \"features\": \"word\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "4.212715000030585",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6168880434496022,
+          "validation_f1_weighted": 0.625380828006364,
+          "validation_precision_macro": 0.651671246992476,
+          "validation_precision_weighted": 0.6339567758101278,
+          "validation_recall_macro": 0.6073163232428015,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "false",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-linear_svc_c_10",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1271,
+            "sha256": "c75a374f23dff33feba558532747f00b435ea58f6026c0569f23271510c6586c",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      },
+      {
+        "run_id": "b8d38731cf3d4f1bb5d632167dbe61ec",
+        "experiment_id": "1",
+        "experiment_name": "acss-classification-improvement-ch28",
+        "name": "chapter28-recovery-word_char_3_5",
+        "start_time_ms": 1795440763189,
+        "end_time_ms": 1795440763241,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/b8d38731cf3d4f1bb5d632167dbe61ec/artifacts",
+        "params": {
+          "dataset_provenance": "project-owner-approved-internal-academic-experiment",
+          "dataset_version": "kaggle-v8-derived-splits-v1",
+          "experiment_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"word+char_wb\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42, \"word_ngram_range\": [1, 2]}",
+          "random_seed": "42",
+          "split_manifest_sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "train_size": "2800",
+          "training_duration_seconds": "14.039491200004704",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "test_accuracy": 0.6533333333333333,
+          "test_f1_macro": 0.6324058488613172,
+          "test_f1_weighted": 0.6460239420066621,
+          "test_precision_macro": 0.6416320972744451,
+          "test_precision_weighted": 0.6434068071344622,
+          "test_recall_macro": 0.6279533172835096,
+          "test_recall_weighted": 0.6533333333333333,
+          "validation_accuracy": 0.64,
+          "validation_f1_macro": 0.6239026128897718,
+          "validation_f1_weighted": 0.6271168346494708,
+          "validation_precision_macro": 0.6467654021510404,
+          "validation_precision_weighted": 0.628236458576884,
+          "validation_recall_macro": 0.6165633742770024,
+          "validation_recall_weighted": 0.64
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.model.family": "LinearSVC",
+          "acss.run.kind": "training",
+          "acss.selection.metric": "validation_f1_macro",
+          "acss.selection.selected": "true",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter28-recovery-word_char_3_5",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "configuration/protocol.json",
+            "available": true,
+            "size_bytes": 1836,
+            "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/error_analysis.json",
+            "available": true,
+            "size_bytes": 25571,
+            "sha256": "2205fa37a25bca8a148f34844960b549bd060c6ea32fae1e5c9661e52e389c45",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/final_test.json",
+            "available": true,
+            "size_bytes": 2361,
+            "sha256": "8572de8946f62d0c15a4a71de46ec3158d006dcb41859d49d62d971a62b350bb",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "evaluation/validation.json",
+            "available": true,
+            "size_bytes": 1258,
+            "sha256": "6639118361b527a3137a6d31260529806667e6862ab304126e08a2d3389bdf2e",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "selected_model/selected_pipeline.joblib",
+            "available": true,
+            "size_bytes": 6435880,
+            "sha256": "d4c0818f0be040b731962ab3097d9d57255bc9742f113301f18321ee51387fe5",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      }
+    ],
+    "registry_versions": [],
+    "aliases": [],
+    "read_only": true
+  },
+  "chapter33_store": {
+    "available": true,
+    "database_path": "D:\\acss\\chapter33_calibrated_20261124_01\\mlflow_store\\mlflow.db",
+    "experiments": [
+      {
+        "experiment_id": "0",
+        "name": "Default"
+      },
+      {
+        "experiment_id": "1",
+        "name": "acss-chapter33-calibrated-classification"
+      }
+    ],
+    "runs": [
+      {
+        "run_id": "d7d85e5c50c044c79d08c8d14bb1422e",
+        "experiment_id": "1",
+        "experiment_name": "acss-chapter33-calibrated-classification",
+        "name": "chapter33-linearsvc-sigmoid-oof-calibrated",
+        "start_time_ms": 1795507130016,
+        "end_time_ms": 1795507531633,
+        "status": "FINISHED",
+        "artifact_uri": "file:///D:/acss/chapter33_calibrated_20261124_01/mlflow_store/artifacts/d7d85e5c50c044c79d08c8d14bb1422e/artifacts",
+        "params": {
+          "artifact_sha256": "dd6d000f320ca0a9c7d0ef4b85037d2becbcc4de74fd23f99aea373f69f4efbf",
+          "calibration_ensemble": "False",
+          "calibration_fit_partition": "train_only",
+          "calibration_folds": "5",
+          "calibration_method": "sigmoid",
+          "calibration_seed": "42",
+          "estimator": "LinearSVC",
+          "estimator_configuration": "{\"C\": 1.0, \"char_ngram_range\": [3, 5], \"class_weight\": \"balanced\", \"experiment\": \"C_character_ngrams\", \"features\": \"word+char_wb\", \"max_iter\": 1000, \"pii_anonymizer_version\": \"1.0.0\", \"random_state\": 42, \"word_ngram_range\": [1, 2]}",
+          "preprocessing_inside_cv": "True",
+          "selected_chapter28_candidate": "word_char_3_5",
+          "test_size": "600",
+          "train_csv_sha256": "7f38a371f3ba9ea5200a398558b093b42ec7e5896f2beabc28ae3c42cc3c9ee8",
+          "train_size": "2800",
+          "training_data_fingerprint": "sha256:ccac816d49fda5a0ce521b5c4b52b14d84f25c3ec50b0b22eac206e4843cbd8b",
+          "training_duration_seconds": "36.52231939998455",
+          "validation_size": "600"
+        },
+        "metrics": {
+          "test_accuracy": 0.6633333333333333,
+          "test_f1_macro": 0.637600577862328,
+          "test_f1_weighted": 0.6472629995596448,
+          "test_precision_macro": 0.6606437124968941,
+          "test_recall_macro": 0.6340173549143389,
+          "validation_accuracy": 0.6483333333333333,
+          "validation_f1_macro": 0.6176311058198013,
+          "validation_f1_weighted": 0.6243482212751411,
+          "validation_precision_macro": 0.6584476250904978,
+          "validation_recall_macro": 0.6153029910096819
+        },
+        "invalid_metric_names": [],
+        "tags": {
+          "acss.anonymizer.version": "1.0.0",
+          "acss.code.fingerprint": "sha256:287d9b7498c7e130da2f730e752f01f1c26d354dfd910bd230201403f86de9b0",
+          "acss.code.state": "working-tree-modified",
+          "acss.code.version": "git:6ee94671b216b98c9b6f62169c9581f307784960+dirty",
+          "acss.component": "classification",
+          "acss.confidence.calibrated": "true",
+          "acss.confidence.calibration.empirical_status": "quality_not_certified_validation_diagnostic_only",
+          "acss.confidence.calibration.method": "sigmoid",
+          "acss.confidence.calibration.strategy": "stratified_kfold_oof:5:seed42:train_only",
+          "acss.confidence.calibration_reference": "train-only:sha256:ccac816d49fda5a0ce521b5c4b52b14d84f25c3ec50b0b22eac206e4843cbd8b:stratified_kfold_oof:5:seed42:train_only",
+          "acss.confidence.method": "predict_proba:max_class_probability",
+          "acss.dataset.provenance": "project-owner-approved-internal-academic-experiment",
+          "acss.dataset.version": "kaggle-v8-derived-splits-v1",
+          "acss.label.contract": "[\"Change\",\"Incident\",\"Problem\",\"Request\"]",
+          "acss.model.family": "LinearSVC",
+          "acss.preprocessing.contract": "pii>features>linearsvc>calibrated_cv_sigmoid:v1",
+          "acss.run.kind": "training",
+          "acss.split.manifest.sha256": "2aa444e007cc5e356e8d72a945aeb9659337f71e207fe54ef5cb2cb64937552e",
+          "acss.task": "multilingual_type",
+          "mlflow.runName": "chapter33-linearsvc-sigmoid-oof-calibrated",
+          "mlflow.source.git.branch": "Aziz",
+          "mlflow.source.git.commit": "6ee94671b216b98c9b6f62169c9581f307784960",
+          "mlflow.source.git.repoURL": "https://github.com/selimbenfraj/ACSS.git",
+          "mlflow.source.type": "LOCAL"
+        },
+        "artifacts": [
+          {
+            "path": "evaluation/final_test_metrics.json",
+            "available": true,
+            "size_bytes": 2155,
+            "sha256": "adc3b4a4ea2d92610c116038e987320ae15f09577746365297285711ec727520",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          },
+          {
+            "path": "protocol/pretest_freeze.json",
+            "available": true,
+            "size_bytes": 4882,
+            "sha256": "d0260ed346bb4f5c86fcebfb8aadd3a88bfe2ea19881650bd516250d4a184900",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ]
+      }
+    ],
+    "registry_versions": [
+      {
+        "name": "acss-classification-chapter33-calibrated-local",
+        "version": 1,
+        "current_stage": "None",
+        "source": "models:/m-08dcb59bb93d446eac3a89b385b4d04f",
+        "run_id": "d7d85e5c50c044c79d08c8d14bb1422e",
+        "status": "READY",
+        "storage_location": "file:///D:/acss/chapter33_calibrated_20261124_01/mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts"
+      }
+    ],
+    "aliases": [],
+    "read_only": true
+  },
+  "candidates": [
+    {
+      "candidate": "A — Chapter 28 Word + Char TF-IDF / LinearSVC",
+      "provenance_status": "verified from the Chapter 28 read-only SQLite store",
+      "source_run_id": "a9e270c355084c278ffe3011fee9a99a",
+      "related_recovery_run_ids": [
+        "32ae7e568eb64d66a87233dd5d1ca255",
+        "1b84ff40e1464daa870935a2ab62d94b",
+        "b8d38731cf3d4f1bb5d632167dbe61ec"
+      ],
+      "artifact_status": "available as local joblib plus hash-matching recovery-run copies",
+      "artifact": {
+        "available": true,
+        "path": "D:\\acss\\ACSS-local-experiments\\multilingual_tickets_v8\\model_improvement\\selected_pipeline.joblib",
+        "size_bytes": 6435880,
+        "sha256": "d4c0818f0be040b731962ab3097d9d57255bc9742f113301f18321ee51387fe5",
+        "expected_sha256": null,
+        "hash_matches": null
+      },
+      "recovery_copies_match_local_artifact": true,
+      "recovery_run_artifacts": [
+        {
+          "run_id": "1b84ff40e1464daa870935a2ab62d94b",
+          "status": "FINISHED",
+          "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/1b84ff40e1464daa870935a2ab62d94b/artifacts",
+          "artifacts": [
+            {
+              "path": "configuration/protocol.json",
+              "available": true,
+              "size_bytes": 1836,
+              "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/error_analysis.json",
+              "available": true,
+              "size_bytes": 25571,
+              "sha256": "e378b04e07bc32495f395e2b4400f7f43be7a31cfecd4b80c801e949e941d9a5",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/final_test.json",
+              "available": true,
+              "size_bytes": 2361,
+              "sha256": "8572de8946f62d0c15a4a71de46ec3158d006dcb41859d49d62d971a62b350bb",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/validation.json",
+              "available": true,
+              "size_bytes": 1258,
+              "sha256": "6639118361b527a3137a6d31260529806667e6862ab304126e08a2d3389bdf2e",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "selected_model/selected_pipeline.joblib",
+              "available": true,
+              "size_bytes": 6435880,
+              "sha256": "d4c0818f0be040b731962ab3097d9d57255bc9742f113301f18321ee51387fe5",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            }
+          ]
+        },
+        {
+          "run_id": "b8d38731cf3d4f1bb5d632167dbe61ec",
+          "status": "FINISHED",
+          "artifact_uri": "file:///D:/acss/ACSS-local-experiments/multilingual_tickets_v8/model_improvement/mlflow_store/artifacts/b8d38731cf3d4f1bb5d632167dbe61ec/artifacts",
+          "artifacts": [
+            {
+              "path": "configuration/protocol.json",
+              "available": true,
+              "size_bytes": 1836,
+              "sha256": "d70e756e414150f4d792c96814645ba2274269b13a6e5eedbecae0913fc0308a",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/error_analysis.json",
+              "available": true,
+              "size_bytes": 25571,
+              "sha256": "2205fa37a25bca8a148f34844960b549bd060c6ea32fae1e5c9661e52e389c45",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/final_test.json",
+              "available": true,
+              "size_bytes": 2361,
+              "sha256": "8572de8946f62d0c15a4a71de46ec3158d006dcb41859d49d62d971a62b350bb",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "evaluation/validation.json",
+              "available": true,
+              "size_bytes": 1258,
+              "sha256": "6639118361b527a3137a6d31260529806667e6862ab304126e08a2d3389bdf2e",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            },
+            {
+              "path": "selected_model/selected_pipeline.joblib",
+              "available": true,
+              "size_bytes": 6435880,
+              "sha256": "d4c0818f0be040b731962ab3097d9d57255bc9742f113301f18321ee51387fe5",
+              "error_type": null,
+              "serialization_format": null,
+              "python_version": null,
+              "sklearn_version": null,
+              "signature_available": null,
+              "signature_input_fields": [],
+              "input_example_available": false
+            }
+          ]
+        }
+      ],
+      "loading_status": "not loaded: joblib is pickle-based and outside the trusted skops policy",
+      "signature_status": "unavailable in the joblib artifact; no trusted MLmodel signature was verified",
+      "preprocessing": {
+        "status": "not inspected: joblib is pickle-based and outside the trusted skops policy"
+      },
+      "validation_metrics": {
+        "accuracy": 0.64,
+        "f1_macro": 0.6239026128897718,
+        "f1_weighted": 0.6271168346494708,
+        "precision_macro": 0.6467654021510404,
+        "precision_weighted": 0.628236458576884,
+        "recall_macro": 0.6165633742770024,
+        "recall_weighted": 0.64
+      },
+      "test_metrics": {
+        "accuracy": 0.6533333333333333,
+        "f1_macro": 0.6324058488613172,
+        "f1_weighted": 0.6460239420066621,
+        "precision_macro": 0.6416320972744451,
+        "precision_weighted": 0.6434068071344622,
+        "recall_macro": 0.6279533172835096,
+        "recall_weighted": 0.6533333333333333
+      },
+      "calibration_metrics": null,
+      "historical_recovery_runs": [
+        {
+          "run_id": "b47949bdf2084231b4684a9a8ab127e8",
+          "name": "chapter28-baseline_word_balanced",
+          "status": "FINISHED",
+          "start_time_ms": 1795439414961,
+          "end_time_ms": 1795439415117,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "79fc0dff07684a2fa19eeda75152a068",
+          "name": "chapter28-class_weight_none",
+          "status": "FINISHED",
+          "start_time_ms": 1795439415170,
+          "end_time_ms": 1795439415285,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "feffb9ae37c04948b2989e9607e13a80",
+          "name": "chapter28-word_max_features_25000",
+          "status": "FINISHED",
+          "start_time_ms": 1795439415330,
+          "end_time_ms": 1795439415434,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "c08bf20b4f094f7cae757ec30876213a",
+          "name": "chapter28-word_min_df_3",
+          "status": "FINISHED",
+          "start_time_ms": 1795439415482,
+          "end_time_ms": 1795439415589,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "c06eca7f223d4dde82f15c4e8babf773",
+          "name": "chapter28-char_only_3_5",
+          "status": "FINISHED",
+          "start_time_ms": 1795439415635,
+          "end_time_ms": 1795439415742,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "a9e270c355084c278ffe3011fee9a99a",
+          "name": "chapter28-word_char_3_5",
+          "status": "FAILED",
+          "start_time_ms": 1795439415790,
+          "end_time_ms": 1795440049294,
+          "run_kind": "evaluation"
+        },
+        {
+          "run_id": "e569d0034b804a1e9433105cad0460f6",
+          "name": "chapter28-recovery-linear_svc_c_0_1",
+          "status": "FINISHED",
+          "start_time_ms": 1795440048964,
+          "end_time_ms": 1795440049117,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "e9c360f664624a73ac7add1228ffa18e",
+          "name": "chapter28-recovery-linear_svc_c_10",
+          "status": "FINISHED",
+          "start_time_ms": 1795440049175,
+          "end_time_ms": 1795440049281,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "32ae7e568eb64d66a87233dd5d1ca255",
+          "name": "chapter28-recovery-word_char_3_5",
+          "status": "FAILED",
+          "start_time_ms": 1795440049335,
+          "end_time_ms": 1795440049475,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "8726196db64048749b738bbb1f21fc8b",
+          "name": "chapter28-recovery-linear_svc_c_0_1",
+          "status": "FINISHED",
+          "start_time_ms": 1795440090442,
+          "end_time_ms": 1795440090554,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "b5b9145ff997429c945a9af857eccbc7",
+          "name": "chapter28-recovery-linear_svc_c_10",
+          "status": "FINISHED",
+          "start_time_ms": 1795440090596,
+          "end_time_ms": 1795440090679,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "1b84ff40e1464daa870935a2ab62d94b",
+          "name": "chapter28-recovery-word_char_3_5",
+          "status": "FINISHED",
+          "start_time_ms": 1795440090714,
+          "end_time_ms": 1795440090866,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "2477a130492940c4aa76eced6767f221",
+          "name": "chapter28-char-language-analysis",
+          "status": "FINISHED",
+          "start_time_ms": 1795440498383,
+          "end_time_ms": 1795440498514,
+          "run_kind": "evaluation"
+        },
+        {
+          "run_id": "e4e0e4c8604b4f01959cd36efc80820b",
+          "name": "chapter28-recovery-linear_svc_c_0_1",
+          "status": "FINISHED",
+          "start_time_ms": 1795440763087,
+          "end_time_ms": 1795440763138,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "ca9a15a088d949068fc52301a132ce4c",
+          "name": "chapter28-recovery-linear_svc_c_10",
+          "status": "FINISHED",
+          "start_time_ms": 1795440763150,
+          "end_time_ms": 1795440763177,
+          "run_kind": "training"
+        },
+        {
+          "run_id": "b8d38731cf3d4f1bb5d632167dbe61ec",
+          "name": "chapter28-recovery-word_char_3_5",
+          "status": "FINISHED",
+          "start_time_ms": 1795440763189,
+          "end_time_ms": 1795440763241,
+          "run_kind": "training"
+        }
+      ],
+      "known_limitations": [
+        "Four historical runs repeat the same test metrics and are not independent evaluations.",
+        "Recovery runs contain test metrics while tagged as training; preserve the historical records without reinterpretation as new training.",
+        "Artifact compatibility cannot be established safely without deserializing joblib."
+      ],
+      "chapter45_eligibility": "blocked: unsafe serialization, no active Registry version, no signature, and no Chapter 35 promotion evidence"
+    },
+    {
+      "candidate": "B — Chapter 33 sigmoid-calibrated LinearSVC",
+      "provenance_status": "verified in its separate Chapter 33 isolated SQLite store",
+      "source_run_id": "d7d85e5c50c044c79d08c8d14bb1422e",
+      "artifact_status": "available; documented selected artifact hash verified",
+      "artifact": {
+        "available": true,
+        "path": "D:\\acss\\chapter33_calibrated_20261124_01\\selected_pipeline.skops",
+        "size_bytes": 123109786,
+        "sha256": "dd6d000f320ca0a9c7d0ef4b85037d2becbcc4de74fd23f99aea373f69f4efbf",
+        "expected_sha256": "dd6d000f320ca0a9c7d0ef4b85037d2becbcc4de74fd23f99aea373f69f4efbf",
+        "hash_matches": true
+      },
+      "logged_model_artifact": {
+        "expected_sha256_from_documentation": "dbe71402864a3454d973cc006a32ad07023f35e170be8a29eacc6f178d9e91f1",
+        "artifact_records_matching_hash": [
+          {
+            "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/model.skops",
+            "available": true,
+            "size_bytes": 123109786,
+            "sha256": "dbe71402864a3454d973cc006a32ad07023f35e170be8a29eacc6f178d9e91f1",
+            "error_type": null,
+            "serialization_format": null,
+            "python_version": null,
+            "sklearn_version": null,
+            "signature_available": null,
+            "signature_input_fields": [],
+            "input_example_available": false
+          }
+        ],
+        "hash_match": true
+      },
+      "loading_status": "loaded and validated on synthetic inputs",
+      "loading_validation": {
+        "status": "loaded and validated on synthetic inputs",
+        "python_version": "3.14.4",
+        "sklearn_version": "1.7.2",
+        "skops_version": "0.16.0",
+        "trust_policy": {
+          "sha256": "dd6d000f320ca0a9c7d0ef4b85037d2becbcc4de74fd23f99aea373f69f4efbf",
+          "size_bytes": 123109786,
+          "untrusted_types": [
+            "ai_engine.classification.pii.anonymizer.PIIAnonymizer",
+            "sklearn.calibration._CalibratedClassifier",
+            "sklearn.calibration._SigmoidCalibration",
+            "sklearn.model_selection._split.StratifiedKFold"
+          ],
+          "trusted_type_policy_match": true
+        },
+        "synthetic_prediction_validation": {
+          "valid": true,
+          "input_count": 4,
+          "predictions_deterministic": true,
+          "class_order": [
+            "Change",
+            "Incident",
+            "Problem",
+            "Request"
+          ],
+          "probabilities_available": true,
+          "probabilities_validated": true
+        },
+        "serving_image_validation": {
+          "status": "passed",
+          "image": "acss-backend:dev",
+          "network": "none",
+          "artifact_mount": "read-only",
+          "python_version": "3.11.18",
+          "sklearn_version": "1.7.2",
+          "skops_version": "0.16.0",
+          "synthetic_prediction_validation": true
+        }
+      },
+      "preprocessing": {
+        "status": "inspected from the hash-verified skops artifact",
+        "model_type": "CalibratedClassifierCV",
+        "pipeline_steps": [
+          {
+            "name": "pii",
+            "type": "PIIAnonymizer"
+          },
+          {
+            "name": "features",
+            "type": "FeatureUnion"
+          },
+          {
+            "name": "classifier",
+            "type": "LinearSVC"
+          }
+        ]
+      },
+      "artifact_inventory": [
+        {
+          "path": "execution_record.json",
+          "available": true,
+          "size_bytes": 5172,
+          "sha256": "912134d6810b2d6ff6b1d420bc419e8f47672374adc4ef6314dd20a500ba3410",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "final_test_metrics.json",
+          "available": true,
+          "size_bytes": 2157,
+          "sha256": "32186542b62626b49739d7eb06b288abe4d9a6f6e91dffdc1cbdcf09c33973f7",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/d7d85e5c50c044c79d08c8d14bb1422e/artifacts/evaluation/final_test_metrics.json",
+          "available": true,
+          "size_bytes": 2155,
+          "sha256": "adc3b4a4ea2d92610c116038e987320ae15f09577746365297285711ec727520",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/d7d85e5c50c044c79d08c8d14bb1422e/artifacts/protocol/pretest_freeze.json",
+          "available": true,
+          "size_bytes": 4882,
+          "sha256": "d0260ed346bb4f5c86fcebfb8aadd3a88bfe2ea19881650bd516250d4a184900",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/conda.yaml",
+          "available": true,
+          "size_bytes": 285,
+          "sha256": "fbab18cbeacdcc9e10bfbedba4f252054d04060969f93db25cc8a37e19db46ac",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/MLmodel",
+          "available": true,
+          "size_bytes": 967,
+          "sha256": "402f079f30ce25c54e6363f49ce649bb18b0b59a6483f0917d7511617a8c37cb",
+          "error_type": null,
+          "serialization_format": "skops",
+          "python_version": null,
+          "sklearn_version": "1.7.2",
+          "signature_available": false,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/model.skops",
+          "available": true,
+          "size_bytes": 123109786,
+          "sha256": "dbe71402864a3454d973cc006a32ad07023f35e170be8a29eacc6f178d9e91f1",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/python_env.yaml",
+          "available": true,
+          "size_bytes": 113,
+          "sha256": "e60930b43b47f01fac03a2d756b662a34324dc0b568d3a7d5c86f5f7b1483e9a",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/registered_model_meta",
+          "available": true,
+          "size_bytes": 78,
+          "sha256": "67b52e39345bc6daabf0becbf272a1d59bbd952e7649fc41b234c643fb1c886a",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts/requirements.txt",
+          "available": true,
+          "size_bytes": 140,
+          "sha256": "59f475fb17218ffa02632c1ce38a351456559da56af6780475f2e1d1db294975",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "mlflow_store/mlflow.db",
+          "available": true,
+          "size_bytes": 954368,
+          "sha256": "b7350684ec36b621d5a86c5094a0247a2619ccfe4ca1e2724ebba3b618ae9135",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "pretest_freeze.json",
+          "available": true,
+          "size_bytes": 4884,
+          "sha256": "38c81f5ba0ad867adc2fd71cd1fd040dadc81553fc98863bcbb675e1f70710b7",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        },
+        {
+          "path": "selected_pipeline.skops",
+          "available": true,
+          "size_bytes": 123109786,
+          "sha256": "dd6d000f320ca0a9c7d0ef4b85037d2becbcc4de74fd23f99aea373f69f4efbf",
+          "error_type": null,
+          "serialization_format": null,
+          "python_version": null,
+          "sklearn_version": null,
+          "signature_available": null,
+          "signature_input_fields": [],
+          "input_example_available": false
+        }
+      ],
+      "model_signature_status": "not present in the recovered MLmodel metadata",
+      "input_example_status": "not present in the recovered artifact directory",
+      "registry_status": [
+        {
+          "name": "acss-classification-chapter33-calibrated-local",
+          "version": 1,
+          "current_stage": "None",
+          "source": "models:/m-08dcb59bb93d446eac3a89b385b4d04f",
+          "run_id": "d7d85e5c50c044c79d08c8d14bb1422e",
+          "status": "READY",
+          "storage_location": "file:///D:/acss/chapter33_calibrated_20261124_01/mlflow_store/artifacts/models/m-08dcb59bb93d446eac3a89b385b4d04f/artifacts"
+        }
+      ],
+      "aliases": [],
+      "validation_metrics": {
+        "accuracy": 0.6483333333333333,
+        "f1_macro": 0.6176311058198013,
+        "f1_weighted": 0.6243482212751411,
+        "precision_macro": 0.6584476250904978,
+        "recall_macro": 0.6153029910096819
+      },
+      "test_metrics": {
+        "accuracy": 0.6633333333333333,
+        "f1_macro": 0.637600577862328,
+        "f1_weighted": 0.6472629995596448,
+        "precision_macro": 0.6606437124968941,
+        "recall_macro": 0.6340173549143389
+      },
+      "calibration_metrics": null,
+      "historical_documented_calibration_metrics": {
+        "test_log_loss": 0.871499,
+        "test_brier_multiclass": 0.475935,
+        "test_ece_top_label": 0.057181,
+        "source": "docs/chapter33_calibrated_classifier.md; not present as MLflow metrics"
+      },
+      "known_limitations": [
+        "The isolated Chapter 33 Registry version is not present in the active local server Registry.",
+        "Model metadata has no signature or input example.",
+        "The recorded test evaluation is historical, not a new evaluation or business quality gate.",
+        "Dataset license remains unverified; redistribution is not approved."
+      ],
+      "chapter45_eligibility": "artifact technically recovered and synthetic inference validated; promotion blocked pending active-store registration, signature/evidence requirements, and explicit Chapter 35 approval"
+    },
+    {
+      "candidate": "C — Chapter 29 XLM-R",
+      "provenance_status": "historical execution documented; no corresponding run found in inspected stores",
+      "source_run_id": null,
+      "artifact_status": "missing; Colab checkpoint is documented as lost",
+      "artifact": null,
+      "loading_status": "not attempted; no checkpoint available",
+      "preprocessing": {
+        "status": "not available: checkpoint is missing"
+      },
+      "validation_metrics": null,
+      "test_metrics": null,
+      "calibration_metrics": null,
+      "historical_documented_metrics": {
+        "f1_macro": 0.6549915,
+        "accuracy": 0.6616667,
+        "source": "chapter29_execution_record.md; validation only, not verified in MLflow"
+      },
+      "known_limitations": [
+        "No checkpoint found in the inspected project/output locations.",
+        "Test metrics are unavailable and validation metrics are not deployment evidence."
+      ],
+      "chapter45_eligibility": "blocked: checkpoint missing and no test metrics"
+    }
+  ],
+  "comparison_rules": {
+    "missing_metrics_remain_null": true,
+    "validation_and_test_are_reported_separately": true,
+    "documented_metrics_are_labeled_as_unverified_when_absent_from_mlflow": true
+  },
+  "deployment_eligibility": "no candidate is currently eligible for production serving or champion promotion"
+}

@@ -1,2 +1,4 @@
 -r requirements-mlops.txt
 pytest==8.4.2
+httpx2>=2.0.0
+fastapi==0.162.2
