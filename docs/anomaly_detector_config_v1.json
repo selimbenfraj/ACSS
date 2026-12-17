@@ -1,0 +1,104 @@
+{
+  "schema_version": "acss-anomaly-config-v1",
+  "implementation_version": "chapter51-dev-0.1.0",
+  "provenance": {
+    "dataset": "synthetic-only",
+    "generator": "acss-anomaly-synthetic-v1",
+    "seed": 42,
+    "dataset_sha256": "267b3578bca815596ce6f3923a9c60427b7b6979bac3930b5a2ca0d4ecffdf6d",
+    "source_revision": "6ee9467",
+    "source_branch": "Aziz",
+    "working_tree_state": "modified",
+    "training_code_sha256": "cd6877d9ac03063d2deec30dd908c6469b2f28909e0253fa49ffb10d668d1abf",
+    "runtime_versions": {
+      "python": "3.14.4",
+      "scikit_learn": "1.7.2",
+      "numpy": "2.5.4",
+      "skops": "0.16.0"
+    },
+    "training_window_indices": [0, 279],
+    "heldout_window_indices": [280, 399],
+    "training_sample_count": 280,
+    "heldout_sample_count": 120,
+    "positive_heldout_windows": 30
+  },
+  "isolation_forest": {
+    "identifier": "ISOLATION_FOREST",
+    "version": "1.0.0",
+    "parameters": {
+      "contamination": 0.05,
+      "random_state": 42
+    },
+    "features": [
+      "ticket_count",
+      "high_priority_ratio",
+      "negative_sentiment_ratio",
+      "reopen_rate"
+    ],
+    "artifact": {
+      "path": "D:\\acss\\tmp\\acss-ch51-if-synthetic-seed42-20261217.skops",
+      "format": "skops",
+      "sha256": "d3ead355685d0371c82ca81647c23c20f7c3d04ae250c1ba550d1d8f1df3d695",
+      "provenance_status": "synthetic_candidate_not_approved_for_serving",
+      "loader_trust_allowlist": ["sklearn.tree._tree.Tree"]
+    },
+    "evaluation": {
+      "true_positive": 30,
+      "false_positive": 2,
+      "false_negative": 0,
+      "true_negative": 88,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.967741935483871,
+      "false_positive_rate": 0.022222222222222223,
+      "pr_auc": 1.0,
+      "roc_auc": 1.0
+    },
+    "runtime_measurement": {
+      "device": "CPU",
+      "training_seconds": 0.16298789996653795,
+      "heldout_inference_samples": 120,
+      "median_p95_range_ms": {
+        "ROLLING_ZSCORE": [0.02019992098212242, 0.027599744498729706, 0.019600149244070053, 0.08929986506700516],
+        "ROBUST_MAD": [0.030450057238340378, 0.08599972352385521, 0.027600210160017014, 0.18539978191256523],
+        "EWMA": [0.02259993925690651, 0.024499837309122086, 0.021799933165311813, 0.11350028216838837],
+        "ISOLATION_FOREST": [4.54410002566874, 7.511999923735857, 3.6724000237882137, 10.745000094175339]
+      },
+      "measurement_scope": "warm per-window Python-call microbenchmark; excludes database, polling and API overhead; not production capacity"
+    }
+  },
+  "statistical_detectors": {
+    "rolling_zscore": {"version": "1.0.0", "threshold": 3.0, "minimum_history": 8, "minimum_volume": 1.0},
+    "robust_mad": {"version": "1.0.0", "threshold": 3.5, "minimum_history": 8, "minimum_volume": 1.0},
+    "ewma": {"version": "1.0.0", "alpha": 0.3, "limit": 3.0, "minimum_history": 8, "minimum_volume": 1.0}
+  },
+  "signal_policy": {
+    "version": "vote-policy-v1",
+    "required_independent_detector_votes": 2,
+    "threshold_approval": "unapproved_development_default",
+    "raw_scores_are_probabilities": false
+  },
+  "semantic_correlation": {
+    "status": "evaluated_synthetic_only_not_approved",
+    "dataset_generator": "acss-correlation-synthetic-v1",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_revision": "4a4cddf9cf6d77a61cc1c73f824ec2127773db85",
+    "dimension": 384,
+    "device": "CPU",
+    "symmetric_text_prefix": "passage",
+    "cosine_threshold": 0.78,
+    "dbscan_eps": 0.22,
+    "dbscan_min_samples": 2,
+    "pairwise_counts": {"true_positive": 2, "false_positive": 4, "false_negative": 0},
+    "pairwise_metrics": {"precision": 0.3333333333333333, "recall": 1.0, "f1": 0.5},
+    "dbscan_cluster_count": 1,
+    "dbscan_noise_count": 0,
+    "latency_ms": 113.25890012085438,
+    "limitation": "all four synthetic tickets merged into one cluster; semantic grouping is not reliable"
+  },
+  "tracking": {
+    "mlflow_used": false,
+    "registry_used": false,
+    "production_alias_created": false
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "chapter": 51,
+  "status": "PARTIALLY_COMPLETE",
+  "generated_at_utc": "2026-12-17T04:38:23Z",
+  "branch": "Aziz",
+  "head": "6ee94671b216b98c9b6f62169c9581f307784960",
+  "production_readiness": "BLOCKED",
+  "chapter52": "NOT_STARTED",
+  "automatic_operational_correlation": "DISABLED",
+  "scenarios": [
+    {
+      "id": "A",
+      "original_requirement": "Internal VPN outage scenario.",
+      "existing_implementation": "Synthetic challenge v2 has an INTERNAL_IT/VPN time series and synthetic incident intervals.",
+      "existing_evidence": "Anomaly challenge v2 reproduced with the same dataset fingerprint and aggregate held-out results.",
+      "missing_evidence": "No isolated A-specific assertion or end-to-end API-to-worker-to-alert execution against PostgreSQL.",
+      "required_remediation": "Run a scenario-specific integration case on the isolated PostgreSQL stack after Docker access is restored.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\evaluate_anomaly_challenge_v2.py",
+      "actual_result": "Included as synthetic benchmark coverage; no dedicated A end-to-end case executed.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "B",
+      "original_requirement": "External billing incident scenario.",
+      "existing_implementation": "Synthetic challenge v2 includes EXTERNAL_CUSTOMER/BILLING series and sustained incident intervals.",
+      "existing_evidence": "The challenge v2 aggregate benchmark was reproduced; no individual B result was emitted.",
+      "missing_evidence": "No isolated B-specific assertion or end-to-end API-to-worker-to-alert execution against PostgreSQL.",
+      "required_remediation": "Run a scenario-specific integration case on the isolated PostgreSQL stack after Docker access is restored.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\evaluate_anomaly_challenge_v2.py",
+      "actual_result": "Included as synthetic benchmark coverage; no dedicated B end-to-end case executed.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "C",
+      "original_requirement": "Normal seasonal peak must not be confused with an incident.",
+      "existing_implementation": "Synthetic v2 generator includes time-of-day seasonality and evaluates anomaly policies chronologically.",
+      "existing_evidence": "Aggregate test metrics reproduced; no isolated seasonal false-positive acceptance result.",
+      "missing_evidence": "No scenario-specific seasonal false-alarm assertion through the operational pipeline.",
+      "required_remediation": "Add and execute a deterministic seasonal-only integration assertion on isolated PostgreSQL.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\evaluate_anomaly_challenge_v2.py",
+      "actual_result": "Seasonality present in synthetic benchmark; scenario-level acceptance not run.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "D",
+      "original_requirement": "Gradual service degradation must be detected and evaluated.",
+      "existing_implementation": "The generator defines gradual degradation for NETWORK and other service intervals.",
+      "existing_evidence": "Aggregate held-out window metrics reproduced; no D-specific result was emitted.",
+      "missing_evidence": "No scenario-specific detection assertion, incident persistence, or delay result through the operational pipeline.",
+      "required_remediation": "Add and execute a deterministic gradual-degradation integration scenario on isolated PostgreSQL.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\evaluate_anomaly_challenge_v2.py",
+      "actual_result": "Present in benchmark data; scenario-level acceptance not run.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "E",
+      "original_requirement": "Simultaneous unrelated incidents must remain separately represented.",
+      "existing_implementation": "Synthetic generator creates simultaneous VPN and BILLING events; correlation is separately evaluated and automatic grouping is disabled.",
+      "existing_evidence": "Aggregate detector/correlation benchmarks only.",
+      "missing_evidence": "No end-to-end assertion that simultaneous incidents remain distinct in persisted incidents and alerts.",
+      "required_remediation": "Run a deterministic simultaneous-incident integration scenario on isolated PostgreSQL.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\evaluate_anomaly_challenge_v2.py",
+      "actual_result": "Present in synthetic benchmark; distinct persisted incident behavior not validated end to end.",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "F",
+      "original_requirement": "Evaluate multilingual semantic correlation with grouped synthetic ticket splits.",
+      "existing_implementation": "Offline E5 correlation benchmark with group-wise train/validation/test split and corrected DBSCAN-only CORR-03 evaluation.",
+      "existing_evidence": "Re-run fingerprint b8aea48ec6536793f2f9a489dee8262fdf11f1efd80cd9c51bb87d13bce73a97; CORR-03 precision 0.316, recall 1.000, F1 0.480, incorrect merges 65. Automatic grouping remains disabled.",
+      "missing_evidence": "No real incident dataset or production grouping validation; false-merge rate is unsuitable for automatic action.",
+      "required_remediation": "Keep suggestions human-reviewed; any future acceptance criteria require separately approved data and thresholds.",
+      "validation_command": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1; .venv\\Scripts\\python.exe scripts\\evaluate_correlation_challenge_v2.py --model-path <existing-local-E5-cache> --output <new-temp-json>",
+      "actual_result": "Synthetic benchmark completed; CORR-03 held-out metrics reproduced, with weak precision.",
+      "status": "PASS"
+    },
+    {
+      "id": "G",
+      "original_requirement": "Duplicate and late events must be handled idempotently and without silently rewriting evaluated windows.",
+      "existing_implementation": "Persistent event processor with processed-event keys, late-event handling, and explicit coverage correction behavior.",
+      "existing_evidence": "SQLite integration test: 1 duplicate counted once; 9 windows; replay processes 0; one incident and one alert remain; late event is counted and does not create another incident/alert.",
+      "missing_evidence": "PostgreSQL transaction and concurrency behavior.",
+      "required_remediation": "Repeat the integration scenario against isolated PostgreSQL when available.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/integration/test_anomaly_event_processing.py -q",
+      "actual_result": "Targeted integration tests passed on SQLite; PostgreSQL variant blocked.",
+      "status": "PASS"
+    },
+    {
+      "id": "H",
+      "original_requirement": "Insufficient historical data must be represented explicitly rather than treated as normal.",
+      "existing_implementation": "Window and baseline states encode insufficient history separately from missing and zero-volume data.",
+      "existing_evidence": "Targeted anomaly core and event-processing tests passed; full backend suite also passed.",
+      "missing_evidence": "PostgreSQL persistence validation for the state.",
+      "required_remediation": "Verify persisted states on isolated PostgreSQL.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/unit/test_anomaly_detection_core.py tests/integration/test_anomaly_event_processing.py -q",
+      "actual_result": "SQLite/unit behavior passed; PostgreSQL not tested.",
+      "status": "PASS"
+    },
+    {
+      "id": "I",
+      "original_requirement": "Isolation Forest unavailable or invalid must fail closed and preserve the documented statistical fallback.",
+      "existing_implementation": "Versioned provider validates manifest, hash, feature contract, synthetic provenance, and exact skops trust allowlist.",
+      "existing_evidence": "Existing rejection tests passed; actual v2 artifact hash c38d6fe3911ef31aa393be6e2af52f2c2cb6ca995a79fe79b06a28b9c6b3c513 loaded via the documented provider and returned a synthetic NORMAL prediction.",
+      "missing_evidence": "No production artifact approval or PostgreSQL worker observation.",
+      "required_remediation": "Do not promote this synthetic candidate; production model approval remains a separate gate.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/unit/test_anomaly_detection_core.py -q; then call IsolationForestRuntimeProvider.from_environment with the checked local artifact and manifest",
+      "actual_result": "Fail-closed tests passed; checked synthetic artifact loaded; no production approval claimed.",
+      "status": "PASS"
+    },
+    {
+      "id": "J",
+      "original_requirement": "Attempted cross-lane retrieval/access must not disclose another lane's incident knowledge.",
+      "existing_implementation": "Incident retrieval scopes the knowledge query to incident lane and confirmed ticket links; lane-filtered RAG API and service tests exist.",
+      "existing_evidence": "Full backend tests passed, including lane isolation cases; E2E Chapter 42 verified local frontend/backend route operation but not agent authentication.",
+      "missing_evidence": "No authenticated actor/authorization integration; actor_ref is not verified identity.",
+      "required_remediation": "Retain lane scoping and block production readiness until identity authorization is implemented in its own approved scope.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/integration/test_anomaly_incident_api.py tests/integration/test_chapter50_rag_api.py -q",
+      "actual_result": "Lane-filter behavior passed; agent identity authorization remains unimplemented.",
+      "status": "PASS"
+    },
+    {
+      "id": "K",
+      "original_requirement": "Repeated incident processing must not create duplicate alerts.",
+      "existing_implementation": "Alert records are tied to persisted incident state and processing is replay-idempotent.",
+      "existing_evidence": "Integration assertion added that one alert remains after initial processing, event replay, and late-event processing; targeted suite passed.",
+      "missing_evidence": "PostgreSQL concurrent writer behavior and external notification deduplication (no external notifications exist).",
+      "required_remediation": "Keep external notifications out of scope and validate DB uniqueness/transactions on isolated PostgreSQL.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/integration/test_anomaly_event_processing.py -q",
+      "actual_result": "SQLite replay idempotency passed; no notification integration claimed.",
+      "status": "PASS"
+    },
+    {
+      "id": "L",
+      "original_requirement": "Incident review must explicitly confirm or reject suggestions while preserving version checks and lane constraints.",
+      "existing_implementation": "Incident API exposes review operations and keeps suggestions separate from confirmed links.",
+      "existing_evidence": "Incident API integration tests passed in the targeted and full backend suites.",
+      "missing_evidence": "Authenticated reviewer identity, PostgreSQL persistence, and production authorization.",
+      "required_remediation": "Do not treat actor_ref as identity; add approved auth controls before production use.",
+      "validation_command": ".venv\\Scripts\\python.exe -m pytest tests/integration/test_anomaly_incident_api.py -q",
+      "actual_result": "Development-gated API review behavior passed; real identity is absent.",
+      "status": "PASS"
+    },
+    {
+      "id": "M",
+      "original_requirement": "Retrieve incident knowledge scoped to the incident lane and only confirmed ticket relationships.",
+      "existing_implementation": "Incident retrieval reuses RagService and lane-scoped KnowledgeRepository; it does not generate text.",
+      "existing_evidence": "Synthetic local E5/Qdrant/SQLite retrieval demo recovered the expected lane runbook; incident API tests cover response behavior with controlled fixtures.",
+      "missing_evidence": "No authorized enterprise knowledge base, generation validation, or PostgreSQL-backed runtime.",
+      "required_remediation": "Treat the result as synthetic retrieval evidence only; do not enable production generation or ingest unapproved content.",
+      "validation_command": ".venv\\Scripts\\python.exe scripts\\demo_incident_rag_synthetic.py --help; use the recorded isolated demo output at D:\\acss\\tmp\\acss-ch51-rag-synthetic-20261217-a9b4d2",
+      "actual_result": "Synthetic retrieval evidence exists; no generation or production corpus claim.",
+      "status": "PASS"
+    },
+    {
+      "id": "N",
+      "original_requirement": "Stop and restart the worker as a new operating-system process and prove persistent recovery without duplicates.",
+      "existing_implementation": "scripts/run_anomaly_worker.py is an independent process entry point; unit/integration tests exercise cycles and heartbeat failures in process.",
+      "existing_evidence": "Two independent scripts/run_anomaly_worker.py --once operating-system processes ran against a temporary isolated PostgreSQL database. PID 27904 processed 80 synthetic events; heartbeat was then deliberately aged by 600 seconds; PID 41336 processed 2 additional events and restored AVAILABLE status. Database dialect was PostgreSQL.",
+      "missing_evidence": "The test data created no incidents or alerts, so incident/anomaly persistence and duplicate-alert behavior across restart were not demonstrated. The stale heartbeat was simulated by aging its timestamp; worker-status HTTP behavior during downtime was not queried. This was a bounded smoke test, not the complete required lifecycle.",
+      "required_remediation": "Run the complete lifecycle with synthetic events that produce a persisted anomaly/incident/alert, verify stale/unavailable API status during downtime, and verify exact post-restart idempotency.",
+      "validation_command": "Isolated PostgreSQL probe invoking scripts/run_anomaly_worker.py --once twice; see validation_record.md for temporary database and output metrics",
+      "actual_result": "Partial real-process/PostgreSQL evidence: distinct PIDs, persisted processed-event increase 80 to 82, stale age 600 s, final heartbeat AVAILABLE. Incident/alert lifecycle criteria remain unmet.",
+      "status": "BLOCKED"
+    }
+  ]
+}

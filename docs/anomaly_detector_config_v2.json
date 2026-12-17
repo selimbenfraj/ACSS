@@ -1,0 +1,382 @@
+{
+  "comparisons": {
+    "test": {
+      "COMBINED_IF_AND_EWMA": {
+        "complete_days": 25.15277777777778,
+        "confusion_matrix": {
+          "fn": 35,
+          "fp": 25,
+          "tn": 7098,
+          "tp": 86
+        },
+        "f1": 0.7413793103448276,
+        "false_alerts_per_day": 0.9939260077305356,
+        "false_positive_rate": 0.0035097571248069634,
+        "positive_windows": 121,
+        "precision": 0.7747747747747747,
+        "recall": 0.7107438016528925,
+        "sample_count": 7244
+      },
+      "EWMA": {
+        "complete_days": 25.15277777777778,
+        "confusion_matrix": {
+          "fn": 35,
+          "fp": 383,
+          "tn": 6740,
+          "tp": 86
+        },
+        "f1": 0.29152542372881357,
+        "false_alerts_per_day": 15.226946438431805,
+        "false_positive_rate": 0.05376947915204268,
+        "positive_windows": 121,
+        "pr_auc": 0.14000485506754684,
+        "precision": 0.18336886993603413,
+        "recall": 0.7107438016528925,
+        "roc_auc": 0.8318182398306964,
+        "sample_count": 7244
+      },
+      "ISOLATION_FOREST": {
+        "complete_days": 25.15277777777778,
+        "confusion_matrix": {
+          "fn": 0,
+          "fp": 293,
+          "tn": 6830,
+          "tp": 121
+        },
+        "f1": 0.4523364485981308,
+        "false_alerts_per_day": 11.648812810601877,
+        "false_positive_rate": 0.041134353502737614,
+        "positive_windows": 121,
+        "pr_auc": 1.0,
+        "precision": 0.2922705314009662,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "sample_count": 7244
+      },
+      "STATISTICAL_QUORUM": {
+        "complete_days": 25.15277777777778,
+        "confusion_matrix": {
+          "fn": 82,
+          "fp": 188,
+          "tn": 6935,
+          "tp": 39
+        },
+        "f1": 0.22413793103448276,
+        "false_alerts_per_day": 7.474323578133627,
+        "false_positive_rate": 0.026393373578548363,
+        "positive_windows": 121,
+        "precision": 0.17180616740088106,
+        "recall": 0.32231404958677684,
+        "sample_count": 7244
+      }
+    },
+    "test_incidents": {
+      "COMBINED_IF_AND_EWMA": {
+        "detected_incidents": 5,
+        "detection_delay_windows": [
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "detection_rate": 0.8333333333333334,
+        "extra_anomaly_windows_inside_incidents": 81,
+        "extra_anomaly_windows_per_detected_incident": 16.2,
+        "incident_count": 6,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 1
+      },
+      "EWMA": {
+        "detected_incidents": 5,
+        "detection_delay_windows": [
+          0,
+          2,
+          0,
+          0,
+          2
+        ],
+        "detection_rate": 0.8333333333333334,
+        "extra_anomaly_windows_inside_incidents": 81,
+        "extra_anomaly_windows_per_detected_incident": 16.2,
+        "incident_count": 6,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 1
+      },
+      "ISOLATION_FOREST": {
+        "detected_incidents": 6,
+        "detection_delay_windows": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "detection_rate": 1.0,
+        "extra_anomaly_windows_inside_incidents": 115,
+        "extra_anomaly_windows_per_detected_incident": 19.166666666666668,
+        "incident_count": 6,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 0
+      },
+      "STATISTICAL_QUORUM": {
+        "detected_incidents": 4,
+        "detection_delay_windows": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "detection_rate": 0.6666666666666666,
+        "extra_anomaly_windows_inside_incidents": 35,
+        "extra_anomaly_windows_per_detected_incident": 8.75,
+        "incident_count": 6,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 2
+      }
+    },
+    "validation": {
+      "COMBINED_IF_AND_EWMA": {
+        "complete_days": 16.791666666666668,
+        "confusion_matrix": {
+          "fn": 13,
+          "fp": 17,
+          "tn": 4744,
+          "tp": 62
+        },
+        "f1": 0.8051948051948052,
+        "false_alerts_per_day": 1.0124069478908189,
+        "false_positive_rate": 0.0035706784289014915,
+        "positive_windows": 75,
+        "precision": 0.7848101265822784,
+        "recall": 0.8266666666666667,
+        "sample_count": 4836
+      },
+      "EWMA": {
+        "complete_days": 16.791666666666668,
+        "confusion_matrix": {
+          "fn": 13,
+          "fp": 226,
+          "tn": 4535,
+          "tp": 62
+        },
+        "f1": 0.3415977961432507,
+        "false_alerts_per_day": 13.459057071960297,
+        "false_positive_rate": 0.04746901911363159,
+        "positive_windows": 75,
+        "pr_auc": 0.1995964721253607,
+        "precision": 0.2152777777777778,
+        "recall": 0.8266666666666667,
+        "roc_auc": 0.9513463558076034,
+        "sample_count": 4836
+      },
+      "ISOLATION_FOREST": {
+        "complete_days": 16.791666666666668,
+        "confusion_matrix": {
+          "fn": 0,
+          "fp": 208,
+          "tn": 4553,
+          "tp": 75
+        },
+        "f1": 0.41899441340782123,
+        "false_alerts_per_day": 12.387096774193548,
+        "false_positive_rate": 0.04368830077714766,
+        "positive_windows": 75,
+        "pr_auc": 1.0,
+        "precision": 0.26501766784452296,
+        "recall": 1.0,
+        "roc_auc": 1.0,
+        "sample_count": 4836
+      },
+      "STATISTICAL_QUORUM": {
+        "complete_days": 16.791666666666668,
+        "confusion_matrix": {
+          "fn": 49,
+          "fp": 132,
+          "tn": 4629,
+          "tp": 26
+        },
+        "f1": 0.22317596566523606,
+        "false_alerts_per_day": 7.861042183622828,
+        "false_positive_rate": 0.027725267800882167,
+        "positive_windows": 75,
+        "precision": 0.16455696202531644,
+        "recall": 0.3466666666666667,
+        "sample_count": 4836
+      }
+    },
+    "validation_incidents": {
+      "COMBINED_IF_AND_EWMA": {
+        "detected_incidents": 4,
+        "detection_delay_windows": [
+          8,
+          2,
+          0,
+          0
+        ],
+        "detection_rate": 1.0,
+        "extra_anomaly_windows_inside_incidents": 58,
+        "extra_anomaly_windows_per_detected_incident": 14.5,
+        "incident_count": 4,
+        "median_detection_delay_windows": 2,
+        "missed_incidents": 0
+      },
+      "EWMA": {
+        "detected_incidents": 4,
+        "detection_delay_windows": [
+          8,
+          2,
+          0,
+          0
+        ],
+        "detection_rate": 1.0,
+        "extra_anomaly_windows_inside_incidents": 58,
+        "extra_anomaly_windows_per_detected_incident": 14.5,
+        "incident_count": 4,
+        "median_detection_delay_windows": 2,
+        "missed_incidents": 0
+      },
+      "ISOLATION_FOREST": {
+        "detected_incidents": 4,
+        "detection_delay_windows": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "detection_rate": 1.0,
+        "extra_anomaly_windows_inside_incidents": 71,
+        "extra_anomaly_windows_per_detected_incident": 17.75,
+        "incident_count": 4,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 0
+      },
+      "STATISTICAL_QUORUM": {
+        "detected_incidents": 3,
+        "detection_delay_windows": [
+          1,
+          0,
+          0
+        ],
+        "detection_rate": 0.75,
+        "extra_anomaly_windows_inside_incidents": 23,
+        "extra_anomaly_windows_per_detected_incident": 7.666666666666667,
+        "incident_count": 4,
+        "median_detection_delay_windows": 0,
+        "missed_incidents": 1
+      }
+    }
+  },
+  "coverage": {
+    "missing_windows": 32,
+    "valid_zero_volume_windows": 1123
+  },
+  "development_policy": {
+    "configuration_is_not_business_approved": true,
+    "raw_detector_scores_are_probabilities": false,
+    "selected_on_validation": "COMBINED_IF_AND_EWMA",
+    "selection_rule": "highest validation F1, then fewer false alerts/day, then lexical policy name",
+    "version": "if-ewma-and-v2"
+  },
+  "implementation_version": "chapter51-dev-0.2.0",
+  "isolation_forest": {
+    "artifact": {
+      "format": "skops",
+      "loader_trust_allowlist": [
+        "sklearn.tree._tree.Tree"
+      ],
+      "path": "D:\\acss\\tmp\\acss-ch51-if-synthetic-v2-release-seed42-20261217.skops",
+      "provenance_status": "synthetic_candidate_not_approved_for_serving",
+      "sha256": "c38d6fe3911ef31aa393be6e2af52f2c2cb6ca995a79fe79b06a28b9c6b3c513"
+    },
+    "features": [
+      "ticket_count",
+      "high_priority_ratio",
+      "negative_sentiment_ratio",
+      "reopen_rate"
+    ],
+    "heldout_test": {
+      "complete_days": 25.15277777777778,
+      "confusion_matrix": {
+        "fn": 0,
+        "fp": 293,
+        "tn": 6830,
+        "tp": 121
+      },
+      "f1": 0.4523364485981308,
+      "false_alerts_per_day": 11.648812810601877,
+      "false_positive_rate": 0.041134353502737614,
+      "positive_windows": 121,
+      "pr_auc": 1.0,
+      "precision": 0.2922705314009662,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "sample_count": 7244
+    },
+    "identifier": "ISOLATION_FOREST",
+    "missing_value_handling": "MISSING_DATA windows excluded; missing numeric features rejected",
+    "parameters": {
+      "contamination": 0.04,
+      "random_state": 42
+    },
+    "preprocessing": "finite numeric v2 window aggregates; ordered columns; no text or labels",
+    "validation": {
+      "complete_days": 16.791666666666668,
+      "confusion_matrix": {
+        "fn": 13,
+        "fp": 17,
+        "tn": 4744,
+        "tp": 62
+      },
+      "f1": 0.8051948051948052,
+      "false_alerts_per_day": 1.0124069478908189,
+      "false_positive_rate": 0.0035706784289014915,
+      "positive_windows": 75,
+      "precision": 0.7848101265822784,
+      "recall": 0.8266666666666667,
+      "sample_count": 4836
+    },
+    "version": "2.0.0"
+  },
+  "provenance": {
+    "dataset": "synthetic-only",
+    "dataset_sha256": "804f57afa25290796fc216b614f6d6098888aa45d2b8350ea49a34ddbd880fb5",
+    "generator": "acss-anomaly-challenge-v2",
+    "heldout_test_split": [
+      4234,
+      6047
+    ],
+    "runtime_versions": {
+      "numpy": "2.5.4",
+      "python": "3.14.4",
+      "scikit_learn": "1.7.2",
+      "skops": "0.16.0"
+    },
+    "seed": 42,
+    "source_revision": "6ee9467",
+    "train_split": [
+      0,
+      3023
+    ],
+    "training_code_sha256": "411d5585527ac062afba6f70ff833d802f400a1c8b77cd63e21133c1d3db7d9e",
+    "training_rows": 12080,
+    "validation_split": [
+      3024,
+      4233
+    ],
+    "working_tree_state": "working-tree-modified"
+  },
+  "runtime_feature_schema_version": "acss-window-features-v2",
+  "runtime_measurement": {
+    "device": "CPU",
+    "scope": "synthetic in-process evaluation; no production capacity claim",
+    "training_seconds": 0.2600965001620352
+  },
+  "schema_version": "acss-anomaly-config-v2",
+  "tracking": {
+    "mlflow_used": false,
+    "production_alias_created": false,
+    "registry_used": false
+  }
+}
