@@ -44,10 +44,62 @@ services:
       retries: 12
       start_period: 20s
 
+  backend:
+    image: ${ACSS_BACKEND_IMAGE:-acss-backend:dev}
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        VCS_REF: ${ACSS_IMAGE_REVISION:-unknown}
+        VCS_BRANCH: ${ACSS_IMAGE_BRANCH:-unknown}
+        SOURCE_URL: ${ACSS_IMAGE_SOURCE:-unknown}
+        BUILD_DATE: ${ACSS_IMAGE_BUILD_DATE:-unknown}
+        WORKFLOW_RUN_ID: ${ACSS_IMAGE_WORKFLOW_RUN_ID:-unknown}
+        VERSION: ${ACSS_IMAGE_VERSION:-unreleased}
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 75s
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    environment:
+      ACSS_ENVIRONMENT: ${ACSS_ENVIRONMENT:-development}
+      ACSS_CLASSIFIER_MODE: ${ACSS_CLASSIFIER_MODE:-development}
+      ACSS_CORS_ALLOWED_ORIGINS: ${ACSS_CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      ACSS_MODEL_NAME: ${ACSS_MODEL_NAME:-}
+      ACSS_MODEL_VERSION: ${ACSS_MODEL_VERSION:-}
+      ACSS_MODEL_ALIAS: ${ACSS_MODEL_ALIAS:-}
+      ACSS_MONITORING_API_KEY: ${ACSS_MONITORING_API_KEY:-}
+      ACSS_TICKETS_DEV_ACCESS: ${ACSS_TICKETS_DEV_ACCESS:-false}
+      ACSS_TICKETS_SQLITE_PATH: /var/lib/acss-tickets/acss-tickets.sqlite3
+      ACSS_MONITORING_DB: /var/lib/acss-monitoring/acss-monitoring.sqlite3
+      ACSS_MONITORING_BUSY_TIMEOUT_MS: ${ACSS_MONITORING_BUSY_TIMEOUT_MS:-5000}
+      ACSS_MONITORING_RETENTION_DAYS: ${ACSS_MONITORING_RETENTION_DAYS:-0}
+      ACSS_MONITORING_RETENTION_BATCH_SIZE: ${ACSS_MONITORING_RETENTION_BATCH_SIZE:-1000}
+      ACSS_MONITORING_SHUTDOWN_TIMEOUT_SECONDS: ${ACSS_MONITORING_SHUTDOWN_TIMEOUT_SECONDS:-10}
+      MLFLOW_TRACKING_URI: ${ACSS_DOCKER_MLFLOW_TRACKING_URI:-http://mlflow:5000}
+    ports:
+      - "127.0.0.1:${ACSS_BACKEND_PORT:-8000}:8000"
+    volumes:
+      - monitoring_data:/var/lib/acss-monitoring
+      - ticket_data:/var/lib/acss-tickets
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=3).read()"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
 volumes:
   mlflow_db_data:
   mlflow_artifacts:
+  monitoring_data:
+  ticket_data:
 
 secrets:
   mlflow_db_password:
-    environment: MLFLOW_DB_PASSWORD
+    file: ../acss-local-secrets/mlflow_db_password

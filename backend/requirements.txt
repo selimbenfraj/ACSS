@@ -1,0 +1,9 @@
+# Backend runtime dependencies. MLflow and classification runtime dependencies
+# remain centrally versioned in requirements-mlops.txt.
+-r ../requirements-mlops.txt
+fastapi==0.162.2
+uvicorn==0.54.0
+skops==0.16.0
+SQLAlchemy>=2.0,<3.0
+alembic>=1.13,<2.0
+vaderSentiment==3.3.2

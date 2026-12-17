@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "detail": "all required Python packages are importable",
+      "name": "python_dependencies",
+      "status": "PASS"
+    },
+    {
+      "detail": "541 passed, 14 warnings in 130.34s (0:02:10)",
+      "name": "backend_tests",
+      "status": "PASS"
+    },
+    {
+      "detail": "Duration  6.41s (transform 305ms, setup 342ms, collect 951ms, tests 3.65s, environment 750ms, prepare 242ms)",
+      "name": "frontend_tests",
+      "status": "PASS"
+    },
+    {
+      "detail": "production build completed",
+      "name": "frontend_build",
+      "status": "PASS"
+    },
+    {
+      "detail": "Ruff reported no violations",
+      "name": "lint",
+      "status": "PASS"
+    },
+    {
+      "detail": "13 routes generated",
+      "name": "openapi",
+      "status": "PASS"
+    },
+    {
+      "detail": "services, volumes and secret contract are valid",
+      "name": "compose_config",
+      "status": "PASS"
+    },
+    {
+      "detail": "9 required documents present",
+      "name": "documentation",
+      "status": "PASS"
+    },
+    {
+      "detail": "no ACCEPTED candidate (summary: {\"ACCEPTED\": 0, \"BLOCKED\": 2, \"NEEDS_REVIEW\": 0, \"REJECTED\": 1})",
+      "name": "model_acceptance",
+      "status": "FAIL"
+    },
+    {
+      "detail": "no promoted champion version; production serving must fail closed",
+      "name": "registry_state",
+      "status": "FAIL"
+    },
+    {
+      "detail": "verified: B; unverifiable: A (no expected digest recorded), C",
+      "name": "artifact_integrity",
+      "status": "WARN"
+    },
+    {
+      "detail": "no tracked .env, no template secrets, constant-time key check",
+      "name": "security",
+      "status": "PASS"
+    },
+    {
+      "detail": "pip-audit is not installed; run it in CI before release approval",
+      "name": "dependency_vulnerability_reporting",
+      "status": "WARN"
+    },
+    {
+      "detail": "operator-supplied production values and approvals are outside the repository",
+      "name": "production_configuration",
+      "status": "WARN"
+    }
+  ],
+  "generated_at_utc": "2026-12-16T17:03:55.261841+00:00",
+  "no_deployment_performed": true,
+  "release_status": "BLOCKED",
+  "scope": "local, non-destructive validation only; not production validation"
+}

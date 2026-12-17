@@ -1,4 +1,30 @@
 **
-!mlops
+
+# The MLflow server image has a deliberately narrow context.
+!mlops/
 !mlops/Dockerfile
 !mlops/mlflow_server_entrypoint.py
+
+# Runtime source required by the Backend image only.
+!backend/
+!backend/app/
+!backend/app/**
+!ai_engine/
+!ai_engine/classification/
+!ai_engine/classification/**
+!ai_engine/rag/
+!ai_engine/rag/**
+!mlops/__init__.py
+!mlops/evaluation/
+!mlops/evaluation/acceptance.py
+!mlops/evaluation/classification_metrics.py
+!mlops/mlflow/
+!mlops/mlflow/**
+!requirements-mlops.txt
+!backend/requirements.txt
+!alembic.ini
+
+# Never re-include Python caches even under an allowed source directory.
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache

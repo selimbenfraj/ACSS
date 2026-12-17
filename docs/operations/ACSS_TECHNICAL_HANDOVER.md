@@ -1,0 +1,124 @@
+# ACSS technical handover
+
+## Project overview
+
+ACSS is a dual-lane customer-support system with a FastAPI backend, a React
+dashboard, an MLflow-backed classification lifecycle, and aggregate-only
+monitoring. Development mode uses an explicitly labelled fictitious dummy.
+There is **no accepted model and no promoted champion**; production/Registry
+serving fails closed.
+
+## Architecture
+
+```text
+React dashboard ──HTTP──> FastAPI backend ──> injectable ClassificationService
+                              │                     │
+                              │                     └─> skops pipeline (trusted loader)
+                              │
+                              ├─> aggregate monitoring (SQLite volume)
+                              └─> MLflow Tracking/Registry (PostgreSQL + artifacts)
+```
+
+- Backend entry point: `backend/app/main.py`; routers under `backend/app/api/v1/`.
+- Inference: `backend/app/services/classification_service.py`,
+  `sklearn_classifier.py`, `inference_lifecycle.py`, and
+  `mlops/mlflow/serving.py`.
+- Acceptance/promotion: `mlops/evaluation/model_acceptance_gate.py`,
+  `mlops/mlflow/promotion.py`, `mlops/mlflow/champion_promotion.py`.
+- Frontend: `frontend/` (React 18, TypeScript, Vite, TanStack Query, Recharts).
+- Infrastructure: `docker-compose.yml`, `backend/Dockerfile`, `mlops/Dockerfile`.
+
+## Main technologies
+
+Python 3.11+, FastAPI/Pydantic, scikit-learn, skops, MLflow, PostgreSQL 16,
+SQLite monitoring store, React/TypeScript/Vite, Vitest/Playwright, pytest,
+Ruff, Docker Compose, GitHub Actions.
+
+## Backend startup
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Development: `ACSS_ENVIRONMENT=development`, `ACSS_CLASSIFIER_MODE=development`.
+Registry mode requires an approved champion, a monitoring key, and an explicit
+model selector; it fails closed otherwise. Health: `/health/live` and `/ready`.
+
+## Frontend startup
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+`VITE_API_BASE_URL` defaults to `http://localhost:8000`. The dashboard marks
+development dummy predictions as fictitious and does not present production
+metrics. Build/test/lint: `npm run build`, `npm run test`, `npm run lint`.
+
+## API documentation
+
+FastAPI OpenAPI is the source of truth (`/openapi.json`). Key routes:
+
+- `POST /api/v1/ai/classify` — validated text input and validated response.
+- `GET /api/v1/promotion/status` — read-only champion/rollback view.
+- `GET /api/v1/monitoring/*` — aggregate telemetry, key-protected.
+- `GET /health/live`, `GET /ready` — liveness and readiness.
+
+Errors are generic and privacy-safe: no stack traces, paths, or ticket text.
+
+## ML lifecycle
+
+Experimental candidates: Chapter 28 TF-IDF/LinearSVC (`REJECTED`), Chapter 33
+calibrated LinearSVC (`BLOCKED`), Chapter 29 XLM-R (`BLOCKED`). Chapter 45
+records `ACCEPTED=0`. Chapter 46 implemented promotion/rollback but performed
+no Registry mutation and remains `NOT_AUTHORIZED`. The trusted loader requires
+an exact skops allowlist, verified hash, preprocessing contract, label contract,
+and calibrated confidence semantics. No training or download is part of
+handover.
+
+## Monitoring
+
+Aggregate-only counters, latency percentiles, model identity, label counts,
+allowed error types, model-load failures, and bounded confidence buckets.
+No request body or raw score is stored. Authentication via
+`X-ACSS-Monitoring-Key` is mandatory in staging/production. See
+`monitoring_runbook.md`.
+
+## Security model
+
+Secrets come from operator-provided inputs only. The PostgreSQL password is an
+external file-backed Compose secret; `.env` is not tracked and is never read by
+validation tooling. API keys are compared in constant time. Dataset license is
+unverified; redistribution of data, derivatives, and artifacts is not approved.
+No public dataset or model publication is authorized.
+
+## Data handling
+
+Local datasets and model artifacts remain private. Split manifests and
+fingerprints are used for provenance; test data was not re-evaluated in later
+chapters. Monitoring persistence uses its own named volume and stores only
+aggregates. Never delete or recreate the MLflow, artifact, or monitoring volumes.
+
+## Troubleshooting
+
+See `troubleshooting.md` for backend, frontend, MLflow, PostgreSQL, artifact,
+Registry, and authentication failures. See `deployment_runbook.md` for safe
+startup/shutdown and `model_rollback_runbook.md` for conditional rollback.
+
+## Known limitations
+
+- No accepted champion or successful promotion exists; production serving and
+  real rollback remain unvalidated.
+- Local synthetic benchmarks are not production capacity evidence.
+- No external deployment, network policy, or infrastructure provisioning is
+  defined in the repository.
+- Dependency vulnerability scanning requires `pip-audit` in CI; it is not
+  guaranteed to be installed locally.
+
+## Release readiness status
+
+Generated by `scripts/validate_release_readiness.py`; see
+`release_readiness_report.md` and `release_readiness.json`. Current status is
+**BLOCKED** because no model is accepted and no champion version exists. This
+is not authorization to deploy.
