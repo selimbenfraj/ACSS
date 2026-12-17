@@ -4,7 +4,7 @@ ACSS is designed to support internal employees and external customers through a 
 
 ## Repository status
 
-The current `main` snapshot contains the ACSS directory layout, prepared CSV datasets, and data exploration scripts. Many application, training, Docker, and test files in that snapshot are empty placeholders. This checkout therefore does not yet provide a runnable FastAPI service, a trained ACSS classifier, a RAG pipeline, or anomaly detection. The MLflow module below is executable independently, and its scikit-learn example is explicitly a smoke demonstration rather than an ACSS model.
+This repository contains a classification data and training pipeline, MLflow tracking and registry helpers, and FastAPI classification and development incident endpoints. Development mode can explicitly use a fictitious classifier; MLflow serving requires an exact version authorized by a completed Chapter 35 champion promotion. No non-synthetic production model is currently activated. Chapter 28 and Chapter 33 experiments have evaluation records, but their local artifacts and scores are not business approval or proof of production readiness. The RAG and anomaly components now include development retrieval, event-processing and evaluation paths; Chapter 51 remains synthetic-only and partially complete, with no production-approved anomaly policy, real agent authentication, or validated Docker/PostgreSQL runtime.
 
 ## MLflow architecture
 
@@ -25,7 +25,7 @@ The module provides three experiments:
 
 Reusable helpers log parameters, measured metrics, artifacts, and scikit-learn models. Classification helpers calculate metrics from supplied labels; RAG and anomaly metrics require relevance/incident labels or explicit observations. Missing ground truth is not replaced with invented scores.
 
-The Model Registry uses immutable versions and mutable `candidate` / `champion` aliases. `Staging`, `Production`, and `Archived` are represented as lifecycle tags. Registration checks threshold requirements against metrics saved on that exact run. Promotion rechecks the validation record attached to that model version; training never assigns `champion` automatically. Rollback verifies the target exists, has a validation record, and is older than the current champion.
+The Registry helpers support model versions and explicit `candidate` / `champion` aliases. Registration does not assign aliases, and the legacy direct promotion helper fails closed. Chapter 35's controlled promotion API requires a passing Chapter 34 final-test gate and an approval record bound to the exact version and evaluation; synthetic provenance cannot promote `champion`. The repository cannot authenticate the approver or verify an external approval system, and no production champion is configured. See [classification lifecycle](docs/classification_model_lifecycle.md), [Chapter 34 acceptance gate](docs/chapter34_evaluation_acceptance_gate.md), and [Chapter 35 controlled promotion](docs/chapter35_controlled_model_registry_promotion.md).
 
 Evidently support is optional and only creates a report when real reference and current datasets are provided. Threshold checks can request investigation. There is no production drift feed, Grafana dashboard, feedback override-rate calculation, automatic retraining, or deployment monitoring in this repository snapshot.
 
@@ -62,17 +62,15 @@ The example uses scikit-learn's bundled Iris dataset and logs a classification r
 
 ## Docker setup
 
-Docker Compose starts only the MLflow service and its dedicated PostgreSQL database because the ACSS application services are not implemented in this snapshot. Both metadata and artifacts use named persistent volumes.
+Docker Compose defines the FastAPI backend, MLflow service, and dedicated PostgreSQL database. MLflow metadata, model artifacts, and backend monitoring aggregates use separate named volumes. The Chapter 39 backend image build succeeds; local runtime validation is limited to read-only checks that do not change existing service state.
 
-Compose reads non-secret settings from the process environment and `.env`. The PostgreSQL password is provided to Compose as an environment-backed Compose secret and is mounted into the two services as a secret file. It is not interpolated into the backend URI or printed by `docker compose config`. To preserve `.env`, set the password only in the current PowerShell session as shown below. When reusing an existing PostgreSQL volume, enter the password originally used to initialize that volume; a new password will not change the stored database password.
+Compose reads non-secret settings from the process environment and `.env`. The PostgreSQL password comes from the external file-backed Compose secret `../acss-local-secrets/mlflow_db_password`, mounted read-only at `/run/secrets/mlflow_db_password` in both the database and MLflow services. It is not stored in `.env`, interpolated into a database URI, or printed by `docker compose config`. Keep the secret file outside the repository and unchanged; when reusing an existing PostgreSQL volume, its password was fixed at initialization time.
 
 ```powershell
 Set-Location D:\acss\ACSS
 $env:MLFLOW_DB_USER = "mlflow"
 $env:MLFLOW_DB_NAME = "mlflow"
-$securePassword = Read-Host "Existing MLFLOW_DB_PASSWORD (use the configured value for an existing volume)" -AsSecureString
-$env:MLFLOW_DB_PASSWORD = [Net.NetworkCredential]::new("", $securePassword).Password
-Remove-Variable securePassword
+# The password is read only from the external Compose secret file; never print it.
 
 # Inspect existing project containers/volumes and rendered Compose resources first.
 docker compose ps --all
@@ -118,7 +116,7 @@ python -m pip install -r requirements-mlops-dev.txt
 python -m pytest tests/unit/test_compose_config.py tests/unit/test_mlops_metrics.py tests/unit/test_mlflow_tracking.py tests/unit/test_xlmr_mlflow_adapter.py -q
 ```
 
-These tests need no Docker, PostgreSQL, model downloads, or GPU. The Compose configuration and SQLAlchemy URL encoding checks are static/unit tests. The MLflow client integration tests use a temporary SQLite backend and local artifacts; they cover tracking, model loading, registration, validation, aliases, and rollback. The XLM-R adapter test mocks the Transformers flavor. Passing this suite does not validate the Compose services.
+The model-validation workflow runs targeted classification, PII, MLflow, Registry, trusted-loader, calibration, and API tests. They use synthetic fixtures and isolated temporary stores; some fit small synthetic estimators. They do not require ACSS ticket data, Docker, PostgreSQL, model downloads, or a GPU. MLflow tests use local temporary tracking stores. Passing them does not validate a Docker deployment, remote tracking, or production serving.
 
 ### Docker-dependent deployment checks
 
@@ -131,72 +129,25 @@ python scripts/train_demo_classifier.py
 
 The script prints an MLflow run ID. Confirm its parameters, metrics, artifacts, and model in the MLflow UI at <http://localhost:5000>. Persistence checks require restarting the services without `docker compose down -v`, then retrieving that same run and its artifacts again. Docker deployment checks are not included in the Docker-free pytest command above.
 
-## Connecting the ACSS models later
+## Classification status and experiment boundaries
 
-### What is present in this checkout
+### Data and classical models
 
-`scripts/01_data_preparation.py` reads raw CSVs under `data/raw/`, cleans text, anonymizes customer tickets, combines fields into `ticket_text`, and prepares category/routing/priority labels. The notebook `04_train_test_split.ipynb` creates stratified train/validation/test CSVs, including `data/splits/multilingual_type/{train,validation,test}.csv`. The prepared splits retain string labels. No XLM-R model, tokenizer training call, label encoder, evaluation pipeline, model save step, or FastAPI inference handler is implemented: the corresponding classification and API files are empty placeholders.
+The repository includes the Chapter 23 split and manifest infrastructure, the Chapter 26 data preparation workflow, and TF-IDF classification code for classical estimators. Chapter 28 evaluated a LinearSVC configuration using validation for model selection and recorded a final test evaluation. Chapter 33 rebuilt that candidate with sigmoid CalibratedClassifierCV, with preprocessing inside the train-only cross-validation folds; it recorded one final test evaluation after freezing the protocol. These are experimental results for the selected dataset, not business quality gates. Exact protocols and metrics are documented in [Chapter 28 tracking recovery](docs/chapter28_tracking_recovery_audit.md) and [Chapter 33](docs/chapter33_calibrated_classifier.md).
 
-The adapter accepts an already-trained Hugging Face model/pipeline and the real metrics/reports produced by a future classifier. It does not load datasets, tokenize tickets, train a model, infer labels, or log ticket examples.
+Dataset owner approval covers internal academic experimentation only. The Kaggle Version 8 license remains unverified; public redistribution of source data, derived data, and model artifacts is not approved. Keep local datasets, model files, and MLflow stores private.
 
-Install the optional Transformers dependency set and a PyTorch build compatible with the host (choose CPU/CUDA from the official PyTorch installer):
+### XLM-R experiment
 
-```powershell
-python -m pip install -r requirements-transformers.txt
-```
+Chapter 29 completed five training epochs on Colab and reported validation Macro-F1 0.6549915 and validation accuracy 0.6616667. Its runtime and checkpoints were lost, and final Test metrics are unavailable. The reported validation values must not be interpreted as Test results. No Chapter 29 model is available or approved for serving; see the [execution record](docs/chapter29_execution_record.md).
 
-After the collaborator's training/evaluation code has produced the values below, call the adapter. `trained_model` may be a Transformers pipeline or a component mapping containing its model and tokenizer.
+### Inference API and model lifecycle
 
-```python
-from mlops.pipelines.xlmr_mlflow_adapter import (
-    XLMRTrainingMetadata,
-    log_xlmr_training_result,
-)
+POST /api/v1/ai/classify is implemented with an injectable ClassificationService. Development mode uses a clearly marked synthetic dummy with fictitious constant confidence; it is not a trained model. MLflow serving requires an exact version that passes Chapter 35 promotion verification and the trusted loader checks. No non-synthetic model is currently activated. See the [API documentation](docs/chapter30_classification_inference_api.md), [serving architecture](docs/chapter31_model_serving_architecture.md), [Chapter 35 promotion controls](docs/chapter35_controlled_model_registry_promotion.md), and [Chapter 36 serving guide](docs/chapter36_production_model_serving.md).
 
-metadata = XLMRTrainingMetadata(
-    model_identifier="FacebookAI/xlm-roberta-base",
-    dataset_version="multilingual_type_split_v1",
-    learning_rate=learning_rate,
-    batch_size=batch_size,
-    epochs=epochs,
-    max_sequence_length=max_sequence_length,
-    optimizer=optimizer_name,
-    training_configuration=training_config,
-    evaluation_configuration=evaluation_config,
-    label_mapping=label_mapping,
-)
+Chapter 50 adds the local RAG knowledge base, safe document ingestion, versioned lane-scoped chunks, BM25 retrieval, optional local E5/Qdrant dense retrieval, citation-checked draft workflow, agent review, and aggregate RAG monitoring. The current verified path is BM25 over synthetic content. See [Chapter 50 RAG and LLM system](docs/chapter50_rag_llm_system.md) for current runtime evidence and deployment boundaries. Chapter 51 adds a development-only anomaly detection foundation: synthetic statistical/Isolation Forest experiments, bounded ticket-event processing, incident/alert persistence contracts, gated review API and a dashboard page. Backend and frontend regression suites passed; Docker Desktop was reachable only via the approved elevated diagnostic, and an isolated PostgreSQL migration plus a limited two-process worker smoke test succeeded. Scenario-specific A–E and full incident/alert worker-recovery acceptance remain incomplete. Automatic incident grouping remains disabled after weak correlation precision. Authentication, production model approval, and production safeguards remain incomplete. See the [Chapter 51 implementation record](docs/chapter51_anomaly_incident_intelligence.md) and [final validation evidence](docs/operations/chapter51-validation/validation_record.md). The XLM-R adapter is a tracking integration point, not a claim that the lost Chapter 29 model can be reconstructed without training.
 
-logged = log_xlmr_training_result(
-    trained_model={"model": model, "tokenizer": tokenizer},
-    metadata=metadata,
-    evaluation_metrics=validation_metrics,  # already computed by the ACSS pipeline
-    classification_report=validation_report,
-    confusion_matrix=validation_confusion_matrix,
-    training_duration_seconds=measured_training_seconds,
-)
-```
-
-The adapter logs accuracy, macro precision/recall/F1, weighted F1, and measured training duration, plus the classification report, confusion matrix, evaluation/training configuration, label mapping, and model. It stores only aggregate evaluation artifacts and metadata. To request registration, pass both `registered_model_name` and approved `registration_minimums`; validation is checked against that run's recorded metrics. Registration does not move aliases.
-
-Promotion and rollback remain explicit operations:
-
-```python
-from mlops.mlflow.registry import promote_model, rollback_champion
-
-# Supply gates approved for ACSS; this selects the candidate alias only.
-promote_model(model_name, registered_version, minimums=approved_metric_floors, alias="candidate")
-
-# Call only after the separate production approval step.
-promote_model(model_name, registered_version, minimums=approved_metric_floors, alias="champion")
-rollback_champion(model_name, prior_version, reason="approved rollback reason")
-```
-
-1. Connect the actual XLM-RoBERTa training code to the adapter after model training and validation; no training logic is replaced here.
-2. Confirm the collaborator's label mapping and dataset version against the checked-in splits. Do not log ticket text or raw rows.
-3. Register only after evaluation passes explicit thresholds, then assign `candidate` or `champion` through the approval workflow.
-4. Add RAG retrieval labels and citation/groundedness judgments before enabling those evaluations.
-5. Add labeled incident data before reporting anomaly precision/recall/F1. Connect application feedback before calculating an agent override rate.
-6. Integrate the API, deployment metrics, Grafana dashboards, and retraining workflow after their application services exist.
+Chapter 40 consolidates backend runtime configuration, keeps classification validation errors free of submitted text, documents the OpenAPI error schemas, and allows explicit frontend CORS origins through `ACSS_CORS_ALLOWED_ORIGINS`. Monitoring data remains aggregate-only and its endpoints use `X-ACSS-Monitoring-Key` when configured (mandatory in staging/production). Docker image build succeeds, but local runtime validation is still pending because the existing PostgreSQL password is not available to Compose; no production champion has been confirmed. See [Chapter 40 integration](docs/chapter40_final_integration.md).
 
 ## MLOps files
 
@@ -205,5 +156,31 @@ rollback_champion(model_name, prior_version, reason="approved rollback reason")
 - `mlops/monitoring/` — optional Evidently report adapter and investigation threshold checks.
 - `mlops/Dockerfile` and `docker-compose.yml` — reproducible local tracking service with PostgreSQL and persistent artifacts.
 - `mlops/pipelines/xlmr_mlflow_adapter.py` — accepts an existing XLM-R model and measured evaluation results.
+
+## Frontend dashboard
+
+Chapters 41–42 provide a React, TypeScript and Vite dashboard integrated with FastAPI. Chapter 50 adds the knowledge document lifecycle and ticket-scoped RAG draft/review controls. No individual prediction history endpoint exists, so the history route reports that capability as unavailable. Monitoring credentials are entered as a password and held in browser memory for the current session only; they are never written to localStorage or cookies. The browser validates the classification response and marks the development dummy's result and confidence as fictitious.
+
+For a local development run, start the backend in one PowerShell terminal from the repository root:
+
+```powershell
+$env:ACSS_ENVIRONMENT = "development"
+$env:ACSS_CLASSIFIER_MODE = "development"
+$env:ACSS_CORS_ALLOWED_ORIGINS = "http://localhost:5173"
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```powershell
+Set-Location frontend
+npm ci
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm run dev -- --host 127.0.0.1 --port 5173
+```
+
+`frontend/.env.example` sets `VITE_API_BASE_URL` to `http://localhost:8000`. Open <http://localhost:5173>; the development classifier returns a deliberately fictitious result and is not production approved. Verify health at <http://localhost:8000/health/live> and <http://localhost:8000/ready>. For a same-origin reverse proxy, set `VITE_API_BASE_URL` to an empty value and configure the proxy to forward `/api` and health routes.
+
+Run `npm run build`, `npm run test`, `npm run lint`, and `npm run test:e2e` from `frontend/`. The E2E runner starts isolated local development servers and uses only synthetic requests. See [Chapter 41 frontend dashboard](docs/chapter41_frontend_dashboard.md) and [Chapter 42 integration and E2E](docs/chapter42_e2e_integration.md) for routes, contracts, startup, test scope, privacy boundaries, and limitations. Local frontend validation does not validate Docker deployment or certify a production model.
 - `scripts/train_demo_classifier.py` — isolated scikit-learn smoke example.
-- `requirements-mlops.txt` — pinned runtime dependencies; `requirements-mlops-dev.txt` adds pytest; `requirements-monitoring.txt` adds Evidently; `requirements-transformers.txt` adds the optional compatible Transformers package.
+- requirements-mlops.txt provides pinned MLOps runtime dependencies; requirements-mlops-dev.txt adds pytest and FastAPI HTTP-test dependencies; requirements-monitoring.txt adds Evidently; requirements-transformers.txt adds optional Transformers dependencies.

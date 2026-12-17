@@ -1,0 +1,190 @@
+name: ACSS controlled deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Deploy a CI-validated commit or roll back to the recorded previous image
+        type: choice
+        required: true
+        options: [deploy, rollback]
+      target:
+        description: Protected GitHub environment; required reviewers must be configured
+        type: choice
+        required: true
+        options: [staging, production]
+      commit_sha:
+        description: Full 40-character SHA to deploy, or previous SHA to restore
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+  deployments: read
+  administration: read
+
+jobs:
+  deploy:
+    name: ${{ inputs.operation }} ACSS Backend to ${{ inputs.target }}
+    runs-on: [self-hosted, acss-deployment]
+    environment:
+      name: ${{ inputs.target }}
+    steps:
+      - name: Checkout deployment tooling
+        uses: actions/checkout@v4
+        with:
+          path: acss-deploy-tools
+          persist-credentials: false
+      - name: Checkout the selected source revision
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit_sha }}
+          path: acss-deploy-source
+          persist-credentials: false
+      - name: Require protected environment approval and a successful CI run
+        id: verify
+        uses: actions/github-script@v7
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+          TARGET_ENVIRONMENT: ${{ inputs.target }}
+        with:
+          script: |
+            const sha = process.env.TARGET_SHA;
+            if (!/^[0-9a-f]{40}$/.test(sha || "")) {
+              core.setFailed("A full 40-character commit SHA is required.");
+              return;
+            }
+            const environment = await github.rest.repos.getEnvironment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              environment_name: process.env.TARGET_ENVIRONMENT,
+            });
+            const reviewerGate = (environment.data.protection_rules || []).some(
+              rule => rule.type === "required_reviewers" &&
+                Array.isArray(rule.reviewers) && rule.reviewers.length > 0
+            );
+            if (!reviewerGate) {
+              core.setFailed("Configure required reviewers for this GitHub environment before deployment.");
+              return;
+            }
+            const runs = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "ci.yml",
+              head_sha: sha,
+              per_page: 100,
+            });
+            const passed = runs.data.workflow_runs.find(
+              run => run.head_sha === sha && run.status === "completed" &&
+                run.conclusion === "success" && run.event === "push" &&
+                ["Aziz", "main"].includes(run.head_branch)
+            );
+            if (!passed) {
+              core.setFailed("No successful ACSS CI run was found for the requested commit SHA.");
+              return;
+            }
+            core.setOutput("validated_branch", passed.head_branch);
+            core.info("Reviewer protection and successful CI for the selected commit were verified.");
+      - name: Validate production-like runtime configuration
+        shell: bash
+        env:
+          ACSS_ENVIRONMENT: ${{ inputs.target }}
+          ACSS_CLASSIFIER_MODE: mlflow
+          VALIDATED_BRANCH: ${{ steps.verify.outputs.validated_branch }}
+          ACSS_MODEL_NAME: ${{ secrets.ACSS_MODEL_NAME }}
+          ACSS_MODEL_VERSION: ${{ secrets.ACSS_MODEL_VERSION }}
+          ACSS_MODEL_ALIAS: ${{ secrets.ACSS_MODEL_ALIAS }}
+          ACSS_MONITORING_API_KEY: ${{ secrets.ACSS_MONITORING_API_KEY }}
+          MLFLOW_DB_PASSWORD: ${{ secrets.MLFLOW_DB_PASSWORD }}
+          ACSS_DEPLOYMENT_STATE_PATH: ${{ vars.ACSS_DEPLOYMENT_STATE_PATH }}
+        run: |
+          test "$ACSS_ENVIRONMENT" = staging -o "$ACSS_ENVIRONMENT" = production
+          if test "$ACSS_ENVIRONMENT" = production && test "$VALIDATED_BRANCH" != main; then
+            echo "Production deployment requires a CI-validated main branch commit." >&2
+            exit 1
+          fi
+          test "$ACSS_CLASSIFIER_MODE" = mlflow
+          test -n "$ACSS_MODEL_NAME"
+          test -n "$MLFLOW_DB_PASSWORD"
+          test -n "$ACSS_DEPLOYMENT_STATE_PATH"
+          test "${#ACSS_MONITORING_API_KEY}" -ge 32
+          if test -z "$ACSS_MODEL_VERSION" || test -n "$ACSS_MODEL_ALIAS"; then
+            echo "CD requires an immutable model version; aliases are not accepted for rollback-safe serving." >&2
+            exit 1
+          fi
+          echo "Runtime configuration is present; secret values were not printed."
+      - name: Build the selected commit locally (no registry push)
+        if: inputs.operation == 'deploy'
+        shell: bash
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+        run: |
+          docker build \
+            --file acss-deploy-source/backend/Dockerfile \
+            --tag "acss-backend:${TARGET_SHA}" \
+            --build-arg "VCS_REF=${TARGET_SHA}" \
+            --build-arg "VCS_BRANCH=${{ steps.verify.outputs.validated_branch }}" \
+            --build-arg "SOURCE_URL=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
+            --build-arg "BUILD_DATE=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" \
+            --build-arg "WORKFLOW_RUN_ID=${GITHUB_RUN_ID}" \
+            --build-arg VERSION=unreleased \
+            acss-deploy-source
+      - name: Verify immutable image identity and user
+        shell: bash
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+        run: |
+          image="acss-backend:${TARGET_SHA}"
+          revision="$(docker image inspect --format '{{json .Config.Labels}}' "$image" | python -c 'import json,sys; print(json.load(sys.stdin)["org.opencontainers.image.revision"])')"
+          test "$revision" = "$TARGET_SHA"
+          test "$(docker image inspect --format '{{.Config.User}}' "$image")" = "10001:10001"
+      - name: Deploy selected image and verify readiness
+        if: inputs.operation == 'deploy'
+        shell: bash
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+          ACSS_ENVIRONMENT: ${{ inputs.target }}
+          ACSS_CLASSIFIER_MODE: mlflow
+          ACSS_MODEL_NAME: ${{ secrets.ACSS_MODEL_NAME }}
+          ACSS_MODEL_VERSION: ${{ secrets.ACSS_MODEL_VERSION }}
+          ACSS_MODEL_ALIAS: ${{ secrets.ACSS_MODEL_ALIAS }}
+          ACSS_MONITORING_API_KEY: ${{ secrets.ACSS_MONITORING_API_KEY }}
+          MLFLOW_DB_PASSWORD: ${{ secrets.MLFLOW_DB_PASSWORD }}
+          ACSS_DEPLOYMENT_STATE_PATH: ${{ vars.ACSS_DEPLOYMENT_STATE_PATH }}
+        run: |
+          python acss-deploy-tools/scripts/deploy_backend_compose.py deploy \
+            --image "acss-backend:${TARGET_SHA}" \
+            --commit-sha "$TARGET_SHA" \
+            --compose-file acss-deploy-tools/docker-compose.yml \
+            --state-file "$ACSS_DEPLOYMENT_STATE_PATH" \
+            --health-url http://127.0.0.1:8000/ready
+      - name: Roll back to the recorded previous image
+        if: inputs.operation == 'rollback'
+        shell: bash
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+          ACSS_ENVIRONMENT: ${{ inputs.target }}
+          ACSS_CLASSIFIER_MODE: mlflow
+          ACSS_MODEL_NAME: ${{ secrets.ACSS_MODEL_NAME }}
+          ACSS_MODEL_VERSION: ${{ secrets.ACSS_MODEL_VERSION }}
+          ACSS_MODEL_ALIAS: ${{ secrets.ACSS_MODEL_ALIAS }}
+          ACSS_MONITORING_API_KEY: ${{ secrets.ACSS_MONITORING_API_KEY }}
+          MLFLOW_DB_PASSWORD: ${{ secrets.MLFLOW_DB_PASSWORD }}
+          ACSS_DEPLOYMENT_STATE_PATH: ${{ vars.ACSS_DEPLOYMENT_STATE_PATH }}
+        run: |
+          python acss-deploy-tools/scripts/deploy_backend_compose.py rollback \
+            --commit-sha "$TARGET_SHA" \
+            --compose-file acss-deploy-tools/docker-compose.yml \
+            --state-file "$ACSS_DEPLOYMENT_STATE_PATH" \
+            --health-url http://127.0.0.1:8000/ready
+      - name: Record deployment result
+        if: success()
+        shell: bash
+        env:
+          TARGET_SHA: ${{ inputs.commit_sha }}
+          OPERATION: ${{ inputs.operation }}
+          TARGET_ENVIRONMENT: ${{ inputs.target }}
+        run: |
+          printf 'Operation: %s\nEnvironment: %s\nCommit: %s\nResult: readiness verified\n' \
+            "$OPERATION" "$TARGET_ENVIRONMENT" "$TARGET_SHA" >> "$GITHUB_STEP_SUMMARY"
