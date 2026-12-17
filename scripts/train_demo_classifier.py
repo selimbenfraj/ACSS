@@ -10,18 +10,17 @@ from pathlib import Path
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY_ROOT))
 
-import mlflow
-from sklearn.datasets import load_iris
-from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import train_test_split
+from sklearn.datasets import load_iris  # noqa: E402
+from sklearn.linear_model import LogisticRegression  # noqa: E402
+from sklearn.model_selection import train_test_split  # noqa: E402
 
-from mlops.evaluation.classification_metrics import evaluate_classification
-from mlops.mlflow.registry import register_run_model
-from mlops.mlflow.tracking import (
+from mlops.evaluation.classification_metrics import evaluate_classification  # noqa: E402
+from mlops.mlflow.registry import register_run_model  # noqa: E402
+from mlops.mlflow.tracking import (  # noqa: E402
     log_sklearn_model,
     start_experiment_run,
 )
-from mlops.pipelines.training_pipeline import log_training_evaluation
+from mlops.pipelines.training_pipeline import log_training_evaluation  # noqa: E402
 
 
 DEMO_MODEL_NAME = "acss-demo-iris-classifier"

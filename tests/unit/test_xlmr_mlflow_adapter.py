@@ -1,6 +1,5 @@
 from types import SimpleNamespace
 
-import mlflow
 import pytest
 from mlflow import MlflowClient
 

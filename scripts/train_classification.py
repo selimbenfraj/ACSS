@@ -36,6 +36,15 @@ def main() -> None:
         help="Directory containing train.csv, validation.csv, and test.csv",
     )
     parser.add_argument(
+        "--data-format",
+        choices=("legacy", "generated"),
+        required=True,
+        help=(
+            "Required: explicitly select legacy CSV loading or 'generated' "
+            "to require and verify the split publication manifest"
+        ),
+    )
+    parser.add_argument(
         "--output",
         type=Path,
         default=DEFAULT_MODEL_PATH,
@@ -43,7 +52,12 @@ def main() -> None:
     )
     arguments = parser.parse_args()
 
-    splits = load_classification_splits(arguments.data_dir)
+    if arguments.data_format == "generated":
+        from ai_engine.classification.data import load_generated_classification_splits
+
+        splits = load_generated_classification_splits(arguments.data_dir)
+    else:
+        splits = load_classification_splits(arguments.data_dir)
     config = TfidfSvmConfig()
     training = train_classifier(splits.train.texts, splits.train.labels, config)
     evaluation = evaluate_classifier(

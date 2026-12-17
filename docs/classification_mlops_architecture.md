@@ -98,14 +98,86 @@ model family, and anonymizer version. The base required metric names represent
 validation; `validation_` names identify those same values explicitly. A
 selected test run also receives `test_` metrics. Allowed artifacts are
 aggregate classification reports, confusion matrices, and protocol/config
-metadata. Raw or anonymized inputs, ticket examples, text-bearing predictions,
-and model artifacts are not logged.
+metadata. The adapter does not log a model by default; the unified synthetic
+workflow below explicitly logs only the selected fitted pipeline. Raw or
+anonymized inputs, ticket examples, and text-bearing predictions are never
+logged.
 
 The current local tracking URI resolves to the existing SQLite store at
 `.mlflow/mlflow.db`; that does not establish that an HTTP Tracking Server is
 running. The adapter does not modify server configuration. Tests use temporary
 SQLite stores. The `mlops/mlflow/registry.py` module remains separate and is
 not imported or called by the classification adapter.
+
+## Unified synthetic experiment and Registry workflow
+
+`scripts/track_synthetic_classification.py:track_synthetic_comparison()` is the
+single orchestration entry point for the current synthetic comparison. It
+generates the existing fixed splits, trains both estimator configurations with
+the existing service, selects by validation macro F1, then accuracy, then
+LinearSVC preference, and evaluates test only for the selected model. These
+selection and split rules are unchanged.
+
+Both candidate runs retain their validation metrics and selection protocol.
+The selected run alone receives test metrics/reports and the complete sklearn
+pipeline as a logged model. Its run ID is added to each run's selection tag and
+protocol metadata. No raw text or dataset is logged. Registry operations are
+opt-in through `track_synthetic_comparison(register_candidate=True)` or the
+CLI flag `--register-candidate`; a previously selected run can be retried with
+`--register-run-id RUN_ID` without repeating training or tracking. That path
+revalidates finished status, selection tags, synthetic provenance, estimator,
+anonymizer version, dataset fingerprint, and the contract metrics before using
+the Registry's idempotent registration helper. Local SQLite remains the default
+when no remote tracking URI is configured. The legacy
+`scripts/register_synthetic_classification_candidate.py` entry point now
+delegates to this workflow instead of fitting a second LinearSVC.
+
+Registration passes the selected run ID to `register_run_model()`, which
+resolves the already logged MLflow 3 model, checks the run's validation metric
+and metadata, then creates a version. `promote_model(..., alias="candidate")`
+assigns the candidate alias; this flow never requests `champion`. The workflow
+then checks the registered version, source run, synthetic provenance, dataset
+fingerprint, estimator family, readiness, and candidate alias target.
+
+The workflow reports `training`, `test_evaluation`, `tracking`,
+`tracking_verification`, `registration`, `candidate_alias`, or
+`registry_verification` as the failing stage. The error carries only the
+exception type and safe partial state (such as run IDs or a registered version),
+not exception text or input text. MLflow operations are not transactional: a
+tracking error can leave completed candidate runs; registration can leave a
+version before alias assignment; alias assignment can succeed before later
+registry verification fails. Such cases raise an error and are not reported as
+a completed workflow. Registry registration retries for the same run continue
+to use the existing idempotency checks. Rerunning the full experiment creates
+new training runs and is not an idempotent replacement for retrying only the
+Registry stage. The CLI exits non-zero and emits a safe JSON failure record to
+stderr with the failed stage, exception type, and available partial state.
+
+### Code fingerprint and reproducibility boundary
+
+`ai_engine/classification/provenance.py:collect_code_provenance()` supplements
+the Git revision and broad working-tree state with a deterministic SHA-256
+fingerprint. The fingerprint covers the current working-tree bytes (including
+staged and unstaged edits) of the classification package, shared MLflow
+helpers, classification metrics, relevant classification scripts, root
+project configuration, and requirements files. Non-ignored untracked files in
+that scope are included. MLflow records the digest, scope identifier,
+completeness flag, status, and count of included untracked source files. The
+existing dataset fingerprint remains a separate value and is not replaced.
+
+The fingerprint is a reproducibility identifier, not a privacy mechanism: it
+does not store source bytes, paths, diffs, or secret values, but a digest can
+still reveal equality between matching inputs. `.env*`, ignored files,
+notebooks, tests, documentation, datasets, environments, caches, and model or
+build artifacts are outside its declared scope. A scoped file that cannot be
+read or exceeds the per-file limit makes the fingerprint unavailable and
+incomplete; tracking and training continue with that status rather than
+claiming a complete fingerprint. If Git itself is unavailable, revision,
+working-tree state, and fingerprint are explicitly unavailable. This scoped
+hash therefore does not identify every input that could affect execution,
+such as untracked notebooks, local environment variables, or dependency
+artifacts beyond the captured requirements/configuration files. Runtime
+package metadata is recorded separately where available.
 
 ## Security and limitations
 

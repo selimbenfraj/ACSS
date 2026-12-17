@@ -4,10 +4,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from pathlib import Path
-import subprocess
 
 from ai_engine.classification.data import TextClassificationSplit
 from ai_engine.classification.evaluate import evaluate_classifier
+from ai_engine.classification.provenance import (
+    CodeProvenance,
+    classification_dataset_fingerprint,
+    collect_code_provenance,
+)
 from ai_engine.classification.preprocessing import ClassificationEstimatorConfig
 from ai_engine.classification.train import (
     ClassificationTrainingResult,
@@ -27,9 +31,15 @@ class ClassificationServiceResult:
     validation_metrics: dict[str, object]
     dataset_provenance: str
     dataset_version: str
+    dataset_fingerprint: str
     split_seed: int | None
     code_version: str
     code_state: str
+    working_tree_fingerprint: str | None
+    code_fingerprint_complete: bool
+    code_fingerprint_scope: str
+    untracked_source_files_included: int | None
+    code_fingerprint_status: str
     train_size: int
     validation_size: int
     test_size: int
@@ -45,29 +55,9 @@ class ClassificationServiceResult:
 
 
 def get_code_provenance() -> tuple[str, str]:
-    """Return the HEAD revision with dirty state, or explicit unavailable values."""
-    try:
-        revision = subprocess.run(
-            ["git", "rev-parse", "--short", "HEAD"],
-            cwd=REPOSITORY_ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout.strip()
-        status = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=REPOSITORY_ROOT,
-            check=True,
-            capture_output=True,
-            text=True,
-        ).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return "unavailable", "working-tree-state-unavailable"
-    if not revision:
-        return "unavailable", "working-tree-state-unavailable"
-    if status.strip():
-        return f"git:{revision}+dirty", "working-tree-modified"
-    return f"git:{revision}", "clean"
+    """Backward-compatible summary of the commit and Git dirty state."""
+    provenance = collect_code_provenance(REPOSITORY_ROOT)
+    return provenance.code_version, provenance.code_state
 
 
 def run_classification_service(
@@ -99,6 +89,12 @@ def run_classification_service(
     ):
         raise ValueError("split_seed must be a non-negative integer when provided")
 
+    dataset_fingerprint = classification_dataset_fingerprint(
+        {"train": training_data, "validation": validation_data},
+        dataset_provenance=dataset_provenance,
+        dataset_version=dataset_version,
+    )
+    code_provenance: CodeProvenance = collect_code_provenance(REPOSITORY_ROOT)
     training = train_classification_model(
         training_data.texts,
         training_data.labels,
@@ -109,15 +105,20 @@ def run_classification_service(
         validation_data.texts,
         validation_data.labels,
     )
-    code_version, code_state = get_code_provenance()
     result = ClassificationServiceResult(
         training=training,
         validation_metrics=metrics,
         dataset_provenance=dataset_provenance,
         dataset_version=dataset_version,
+        dataset_fingerprint=dataset_fingerprint,
         split_seed=split_seed,
-        code_version=code_version,
-        code_state=code_state,
+        code_version=code_provenance.code_version,
+        code_state=code_provenance.code_state,
+        working_tree_fingerprint=code_provenance.working_tree_fingerprint,
+        code_fingerprint_complete=code_provenance.fingerprint_complete,
+        code_fingerprint_scope=code_provenance.fingerprint_scope,
+        untracked_source_files_included=code_provenance.untracked_source_files_included,
+        code_fingerprint_status=code_provenance.fingerprint_status,
         train_size=len(training_data.texts),
         validation_size=len(validation_data.texts),
         test_size=test_size,

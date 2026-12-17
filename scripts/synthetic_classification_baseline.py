@@ -27,6 +27,13 @@ from ai_engine.classification.train import train_classifier  # noqa: E402
 LABELS = ("Incident", "Request", "Problem", "Change")
 LANGUAGES = ("fr", "en", "ar")
 SPLIT_SEED = 2030
+SPLIT_CONFIGURATION = {
+    "algorithm": "two_stage_stratified_train_test_split",
+    "fractions": {"train": 0.5, "validation": 0.25, "test": 0.25},
+    "stratification_fields": ["label", "language"],
+    "seed": SPLIT_SEED,
+    "row_order": "scikit-learn returned order; fingerprint is order-sensitive",
+}
 MODEL_CONFIG = TfidfSvmConfig(
     max_features=5_000,
     ngram_range=(1, 2),
@@ -85,7 +92,7 @@ _PHRASES = {
         "fr": (
             "Demande veuillez accorder accès utilisateur",
             "Request demander création compte accès utilisateur",
-            "Demande merci fournir permission utilisateur",
+            "Demande : cr\u00e9er un acc\u00e8s, \u00e7a r\u00e9soudra le besoin utilisateur",
             "Request solliciter ajout accès compte utilisateur",
         ),
         "en": (

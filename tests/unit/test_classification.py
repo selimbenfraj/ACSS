@@ -8,6 +8,7 @@ from sklearn.pipeline import Pipeline
 from ai_engine.classification.data import (
     EXPECTED_LABELS,
     load_classification_splits,
+    write_classification_csv,
 )
 from ai_engine.classification.evaluate import REQUIRED_METRICS, evaluate_classifier
 from ai_engine.classification.predict import load_classifier, predict_text, save_classifier
@@ -47,7 +48,7 @@ def _write_splits(directory, rows=None):
             if isinstance(text, str) and text.strip()
             else text
         )
-        split_frame.to_csv(directory / f"{name}.csv", index=False)
+        write_classification_csv(split_frame, directory / f"{name}.csv")
     return frame
 
 
