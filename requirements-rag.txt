@@ -1,0 +1,4 @@
+# Optional local document/vector capabilities. Core BM25 RAG works without these.
+qdrant-client>=1.12,<2
+PyMuPDF>=1.25,<2
+python-docx>=1.1,<2

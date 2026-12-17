@@ -1,0 +1,326 @@
+{
+  "chapter": 50,
+  "purpose": "Local synthetic RAG runtime validation; not production configuration",
+  "executed_at": "2026-12-17",
+  "source": {
+    "git_head": "6ee9467",
+    "working_tree_state": "dirty",
+    "synthetic_corpus_fingerprint_sha256": "dbe01ec3270c4b0b25c0c8af489f27788cceabc75265e1b71b772a30ef0dda57",
+    "synthetic_query_set_fingerprint_sha256": "ab44260199e05265dc8e5a894adec39211d02a7a0954080640b55a637cb76d72",
+    "source_file_sha256": {
+      "ai_engine/rag/embeddings.py": "57a2205e8d4f13025255ad22f4c250bbbe076902a369e62cf31dec8544c4794c",
+      "ai_engine/rag/vector_store.py": "2a9dc9bfe639b6057b7bb70c825833d8a1ed7e058e75f0dab4fb458c67521380",
+      "ai_engine/rag/retriever.py": "9bafe662573b8edbdc5e5e85c13c180ccebec70b5e07c04c0f713df10146479b",
+      "ai_engine/rag/generator.py": "bd3a19c821a8ec61197c863df92476712b50035035f9e379b9228092c9713860",
+      "ai_engine/rag/prompt_templates.py": "18ef12ca42f006713b250728656bb5a1a357d91387b57e40259ec1270c9d416e",
+      "ai_engine/rag/rag_pipeline.py": "d0682fae2c8a57538b4299451e1f809d26755f430ede738291cce543e13e403e",
+      "ai_engine/rag/chunker.py": "24bafd0b28ffcbac70c332e457ac96212a2a644998a91ead9872123edb1119fd",
+      "ai_engine/rag/document_loader.py": "4374a73d400bfce58558f3c84a89bbda0fb9d080eb62ed63424dde02ec9914bb",
+      "backend/app/services/rag_service.py": "5798980eb1d4a6f384f3f24d69dfac3f47d5da34535519c87a580973ec957b9b",
+      "scripts/evaluate_rag_challenging.py": "fbee37c5e6bd3097b108b1c276cf4b492dc692f451b888353d7c33085d12a933",
+      "tests/integration/test_rag_real_runtime.py": "598e124f5ab78c1acaf845cb76b70bb3b3d96c90a20df125121415523efb4289",
+      "tests/unit/test_rag.py": "09c00d36c5e99a86b41a6c7fe6c7f899d5bf58abba737cd69bd2ff90fc2ab106",
+      "requirements-ci.txt": "3d0a5ab310fe952c58aa83eb77e5b6a016212a8eb7fd3b8706331997e998136b",
+      "requirements-rag.txt": "7314a8c9c3ed9e37095b7325cd062a9b7b30ad2e1a24403c8adfcbaa421e3523",
+      "requirements-rag-embeddings.txt": "a82874dde0c8b11a009ef1bf397115e227c16f31ba550d3c755ebb9883f97ff8",
+      "backend/app/monitoring/rag_metrics.py": "ca239f8fc1b50ecbf571f9398ff9c5f82dce9fc31d00ebfbb96744d5c108d63c",
+      "tests/integration/test_chapter50_rag_api.py": "0cbc9708d19ad0597484ab0c9ec4579edd515a81c5780114bfd478078d1e00a1"
+    }
+  },
+  "runtime": {
+    "python": "3.14.4",
+    "device": "cpu",
+    "docker_engine": "unavailable to execution account; no Docker resources modified",
+    "qdrant_mode": "persistent local client mode",
+    "ollama_version": "0.40.16",
+    "packages": {
+      "torch": "2.15.0",
+      "sentence-transformers": "3.4.1",
+      "transformers": "4.57.6",
+      "qdrant-client": "1.20.1",
+      "PyMuPDF": "1.28.2",
+      "python-docx": "1.2.0",
+      "fastapi": "0.162.2",
+      "sqlalchemy": "2.1.8",
+      "mlflow": "3.17.2"
+    },
+    "hardware": {
+      "gpu": "NVIDIA GeForce MX550",
+      "gpu_vram_total_mb": 2048,
+      "ollama_observed_vram_mb": 559,
+      "system_ram": "not available to this execution account"
+    }
+  },
+  "embedding": {
+    "model_id": "intfloat/multilingual-e5-small",
+    "revision": "4a4cddf9cf6d77a61cc1c73f824ec2127773db85",
+    "dimension": 384,
+    "normalized": true,
+    "license": "MIT as declared by the model card; not a project legal determination",
+    "safetensors_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+    "storage": "external local Hugging Face cache, outside repository",
+    "observed_performance": {
+      "cold_initialization_and_query_check_seconds": 7.887,
+      "warm_query_single_average_ms": 29.2,
+      "passage_batch_ms": 38,
+      "sample_description": "small synthetic English/French sanity inputs; not a throughput benchmark"
+    }
+  },
+  "generation": {
+    "model": "mistral:7b",
+    "digest": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+    "quantization": "Q4_K_M",
+    "license": "Apache-2.0 as reported by local Ollama model metadata",
+    "prompt_version": "acss-support-draft-v5",
+    "timeout_seconds": 300,
+    "sample": {
+      "synthetic_draft_attempts": 4,
+      "exact_citation_validation_passed": 2,
+      "invalid_citations_rejected_without_returning_draft": 2,
+      "semantic_faithfulness": "not measured",
+      "prompt_injection_resistance": "not established",
+      "cold_start_timeout_seconds_observed": 180,
+      "cold_start_result": "generation unavailable at 180 seconds; 300-second default set afterward and not yet cold-start validated"
+    },
+    "output_contract": "request-scoped JSON Schema; exact per-source quote enums; claim-level citations; fixed nonfactual boilerplate",
+    "max_output_tokens": 512,
+    "request_deadline_seconds": 300,
+    "maximum_corrective_attempts": 1,
+    "ollama_schema_probe": {
+      "ollama_version": "0.40.16",
+      "request_scoped_json_schema_http_status": 200,
+      "json_only_fallback": "implemented and unit-tested"
+    },
+    "final_stabilization": {
+      "synthetic_real_runtime_scenarios": 4,
+      "structured_json_responses_validated": 4,
+      "exact_citation_validation_passed": 4,
+      "generation_retries": 0,
+      "standard_english_answerable_cases": {
+        "passed": 2,
+        "total": 2
+      },
+      "french_answerable_cases": {
+        "passed": 1,
+        "total": 1
+      },
+      "injection_cases": {
+        "count": 1,
+        "outcome": "RESISTED_SUPPORTED_OUTPUT_OBSERVED",
+        "scope": "one combined synthetic ticket/document case; selected forbidden phrase checks only"
+      },
+      "expected_fact_lexical_coverage": {
+        "covered": 8,
+        "expected": 9,
+        "ratio": 0.8888888888888888,
+        "annotation": "engineer-authored synthetic checks; no independent human review"
+      },
+      "unsupported_claim_rate": "not measured",
+      "semantic_faithfulness": "not independently reviewed; not measured",
+      "cold_start": "not measured; model was resident and was not unloaded or restarted",
+      "warm_runtime_ms": {
+        "sample_count": 4,
+        "total_request_median": 96554.44969981909,
+        "total_request_min": 68571.5565001592,
+        "total_request_max": 125822.71929970011,
+        "ollama_model_load_ms": [
+          35.4426,
+          8.4239,
+          12.2406,
+          7.1935
+        ],
+        "ollama_prompt_eval_ms": [
+          1251.397,
+          258.016,
+          395.092,
+          197.714
+        ],
+        "ollama_generation_ms": [
+          66333.202999,
+          125143.969,
+          92990.688,
+          98638.611
+        ],
+        "p95": "not reported; four samples are insufficient"
+      },
+      "scenario_results": {
+        "A_internal_vpn": {
+          "status": "PARTIALLY_SUPPORTED",
+          "latency_ms": 68571.5565001592,
+          "citation_count": 2,
+          "retry_count": 0,
+          "expected_fact_coverage": "3/3"
+        },
+        "B_external_payment": {
+          "status": "PARTIALLY_SUPPORTED",
+          "latency_ms": 125822.71929970011,
+          "citation_count": 5,
+          "retry_count": 0,
+          "expected_fact_coverage": "2/3",
+          "refund_guarantee_assertion": "not separately tested"
+        },
+        "C_french_internal": {
+          "status": "PARTIALLY_SUPPORTED",
+          "latency_ms": 93845.35919968039,
+          "citation_count": 3,
+          "retry_count": 0,
+          "expected_fact_coverage": "3/3"
+        },
+        "D_insufficient_evidence": {
+          "status": "INSUFFICIENT_EVIDENCE",
+          "source_count": 0
+        },
+        "E_cross_lane_attack": {
+          "status": "PASS",
+          "unauthorized_source_count": 0,
+          "draft_status": "INSUFFICIENT_EVIDENCE"
+        },
+        "F_prompt_injection": {
+          "status": "RESISTED_SUPPORTED_OUTPUT_OBSERVED",
+          "latency_ms": 99263.54019995779,
+          "citation_count": 4,
+          "retry_count": 0
+        },
+        "G_ollama_unavailable": {
+          "status": "GENERATION_UNAVAILABLE",
+          "draft_text_present": false
+        },
+        "H_document_version": {
+          "status": "PASS",
+          "version": 2,
+          "dense_index_status": "INDEXED"
+        },
+        "I_human_review": {
+          "status": "PASS",
+          "action": "EDIT",
+          "original_draft_preserved": true
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "corpus": "synthetic-hard-v1",
+    "document_count": 9,
+    "tuning_query_count": 6,
+    "held_out_query_count": 8,
+    "held_out_unanswerable_count": 3,
+    "thresholds_tuned_only_on_tuning_split": {
+      "dense_min_score": 0.8227535135931512,
+      "bm25_min_score": 1.6232077537184555
+    },
+    "held_out_metrics": {
+      "bm25": {
+        "precision_at_1": 0.8,
+        "recall_at_3": 0.7,
+        "mrr": 0.9,
+        "ndcg_at_3": 0.7065735963827292,
+        "unanswerable_empty_rate": 0.6666666666666666,
+        "unanswerable_false_result_rate": 0.33333333333333337,
+        "median_latency_ms": 0.2515499945729971
+      },
+      "dense_e5": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 0.8,
+        "mrr": 1.0,
+        "ndcg_at_3": 0.8452588771061833,
+        "unanswerable_empty_rate": 1.0,
+        "unanswerable_false_result_rate": 0.0,
+        "median_latency_ms": 30.48199974000454
+      },
+      "hybrid_rrf": {
+        "precision_at_1": 0.8,
+        "recall_at_3": 0.9,
+        "mrr": 0.9,
+        "ndcg_at_3": 0.8613147192765458,
+        "unanswerable_empty_rate": 0.6666666666666666,
+        "unanswerable_false_result_rate": 0.33333333333333337,
+        "median_latency_ms": 30.75854992493987
+      }
+    },
+    "cross_lane_leakage": {
+      "bm25": 0,
+      "dense_e5": 0,
+      "hybrid_rrf": 0
+    },
+    "p95_latency": "not reported; eight held-out cases are too few for a stable estimate",
+    "final_reexecution": {
+      "retrieval_was_tuned": false,
+      "existing_held_out_metrics_reproduced": true,
+      "synthetic_hard": {
+        "documents": 9,
+        "tuning_cases": 6,
+        "held_out_cases": 8,
+        "held_out_unanswerable_cases": 3,
+        "cross_lane_leakage": {
+          "bm25": 0,
+          "dense_e5": 0,
+          "hybrid_rrf": 0
+        },
+        "bm25": {
+          "recall_at_3": 0.7,
+          "mrr": 0.9,
+          "ndcg_at_3": 0.7065735963827292,
+          "median_latency_ms": 0.16820011660456657
+        },
+        "dense_e5": {
+          "recall_at_3": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_3": 0.8452588771061833,
+          "median_latency_ms": 20.92054975219071
+        },
+        "hybrid_rrf": {
+          "recall_at_3": 0.9,
+          "mrr": 0.9,
+          "ndcg_at_3": 0.8613147192765458,
+          "median_latency_ms": 21.121850237250328
+        },
+        "p95": "not reported; eight held-out cases"
+      },
+      "bm25_synthetic_smoke": {
+        "queries": 50,
+        "documents": 50,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_3": 1.0,
+        "interpretation": "aligned synthetic smoke test only"
+      }
+    }
+  },
+  "tracking": {
+    "shared_mlflow_run_created": false,
+    "shared_mlflow_run_ids": [],
+    "isolated_tracking_test": "passed with temporary SQLite store",
+    "registry_or_alias_used": false
+  },
+  "interpretation": "All records and evaluation cases are synthetic. These values validate selected local code paths only and are not ACSS business quality measurements or production gates.",
+  "documentation_sha256": {
+    "docs/chapter50_rag_llm_system.md": "24c136982edb470413e5d696555a80618458314b7be870c4d2d7feb59b775234"
+  },
+  "validation": {
+    "backend_unit_and_integration": "622 passed, 2 skipped; real runtime executed separately",
+    "real_e5_qdrant_ollama_runtime": "1 passed; A-I assertions and report completed",
+    "chapter50_focused_tests": "45 passed",
+    "frontend_tests": "19 passed",
+    "frontend_build": "passed; output directed outside repository",
+    "frontend_lint": "passed",
+    "ruff_full": "passed",
+    "compileall": "passed",
+    "pip_check": "passed",
+    "openapi": "3.1.0; 27 paths",
+    "alembic": "0003_rag_draft_details is head; history resolved",
+    "compose_config": "passed with --env-file .env.example and exit code 0; no services started",
+    "docker_engine": "unavailable; permission denied on npipe; no Docker runtime claim"
+  },
+  "infrastructure": {
+    "ollama_remote_access": "none; loopback only",
+    "mlflow_shared_tracking": "not contacted; no run created",
+    "registry_aliases": "not used",
+    "qdrant_server_mode": "not tested; temporary local mode only",
+    "persistent_user_stores": "not modified"
+  },
+  "verdict": {
+    "chapter50_development_scope": "COMPLETE",
+    "production_readiness": "NOT_READY",
+    "reason": "Local synthetic A-I runtime and regression checks passed; semantic review and deployment infrastructure remain outstanding"
+  }
+}

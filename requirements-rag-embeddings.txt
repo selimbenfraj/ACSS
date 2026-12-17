@@ -1,0 +1,3 @@
+# Optional, large ML runtime; installing may download substantial packages.
+# Install only after approving resource requirements and model licensing.
+sentence-transformers>=3.4,<4
