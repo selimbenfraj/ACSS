@@ -10,3 +10,41 @@ mlflow-artifacts/
 artifacts/
 .venv/
 .env
+.deployment/
+
+# Local and derived ticket datasets. Keep them outside Git, even after cleaning.
+data/raw/
+data/processed/
+data/splits/
+data/events/
+
+# Local model artifacts and training checkpoints.
+backend/models/
+checkpoints/
+best_model/
+**/checkpoint-*/
+*.joblib
+*.pkl
+*.pickle
+*.skops
+*.safetensors
+pytorch_model*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Local experiment stores and environment-specific secrets.
+*.db
+*.sqlite
+*.sqlite3
+.env.*
+!.env.example
+!frontend/.env.example
+frontend/node_modules/
+frontend/.npm-cache/
+frontend/dist/
+frontend/.chapter49-build/
+frontend/coverage/
+frontend/test-results/
+frontend/playwright-report/
+.tickets/
