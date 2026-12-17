@@ -1,0 +1,52 @@
+[
+  {
+    "id": "vpn-connection",
+    "subject": "Corporate VPN connection failure",
+    "lane": "INTERNAL_IT",
+    "response": "Thanks for reporting the VPN issue. Please confirm that your device is online, restart the VPN client, and try connecting once more. If error 809 persists, our network team will review the connection logs and follow up. Avoid sharing passwords or authentication codes in this ticket.",
+    "documents": [
+      { "id": "KB-IT-014", "chunk": "KB-IT-014-v3-c02", "title": "Corporate VPN Troubleshooting Guide", "excerpt": "For connection error 809, first confirm general internet access, restart the approved VPN client, and retry the connection. If the error persists, collect the client version and timestamp for the network team. Never request a password or one-time code." },
+      { "id": "POL-IT-006", "chunk": "POL-IT-006-v2-c01", "title": "Network Incident Escalation Policy", "excerpt": "Repeated VPN failures affecting a single employee are routed to IT Network Support. Reports affecting multiple teams should be linked to an incident candidate and reviewed by the on-call network owner." }
+    ]
+  },
+  {
+    "id": "duplicate-payment",
+    "subject": "Duplicate subscription payment",
+    "lane": "EXTERNAL_CUSTOMER",
+    "response": "I’m sorry for the duplicate charge. We can review both transactions and confirm whether one is a temporary authorization or a completed payment. Please share the two transaction dates and amounts through the secure billing form; do not include full card details here.",
+    "documents": [
+      { "id": "KB-CX-021", "chunk": "KB-CX-021-v4-c03", "title": "Duplicate Payment Investigation Procedure", "excerpt": "Compare the timestamps, amounts, and transaction status for both entries. A pending authorization may disappear automatically; escalate two settled charges to Customer Billing for investigation. Never request a full card number or security code." },
+      { "id": "POL-CX-008", "chunk": "POL-CX-008-v2-c02", "title": "Customer Refund Policy", "excerpt": "Billing specialists verify duplicate settled payments before initiating a refund. Once approved, the refund is returned to the original payment method and the customer receives a status update." }
+    ]
+  },
+  {
+    "id": "french-email",
+    "subject": "Problème de messagerie professionnelle",
+    "lane": "INTERNAL_IT",
+    "response": "Merci pour le signalement. Vérifiez d’abord votre connexion réseau et essayez d’ouvrir la messagerie dans le portail interne. Si le problème persiste, indiquez l’heure approximative du début et le message d’erreur, sans transmettre de mot de passe. Nous orientons la demande vers l’équipe Messagerie.",
+    "documents": [
+      { "id": "KB-IT-027", "chunk": "KB-IT-027-v1-c01", "title": "Guide de dépannage de la messagerie", "excerpt": "Vérifiez la connexion réseau, puis ouvrez la messagerie depuis le portail interne. Si l’accès échoue encore, notez l’heure et le message d’erreur. Ne transmettez jamais votre mot de passe par ticket." },
+      { "id": "POL-IT-011", "chunk": "POL-IT-011-v1-c02", "title": "Procédure d’escalade IT", "excerpt": "Les incidents de messagerie sont affectés à IT Messaging. Les pannes qui touchent plusieurs équipes doivent être signalées au responsable de permanence pour évaluation d’incident." }
+    ]
+  },
+  {
+    "id": "account-access",
+    "subject": "Customer account access",
+    "lane": "EXTERNAL_CUSTOMER",
+    "response": "Let’s restore access safely. Use the official password reset page and check that the recovery email is current. If you still cannot sign in, our account team can review the access issue. We will never ask you to send a password or verification code in a support reply.",
+    "documents": [
+      { "id": "KB-CX-004", "chunk": "KB-CX-004-v3-c01", "title": "Secure Account Recovery", "excerpt": "Customers should start recovery from the official sign-in page. Support may verify account ownership using the approved secure workflow, but must never request a password or one-time verification code." },
+      { "id": "POL-CX-003", "chunk": "POL-CX-003-v1-c04", "title": "Account Access Escalation", "excerpt": "Repeated recovery failures are routed to Customer Account Support. Confirm the contact channel through the approved account workflow before changing account details." }
+    ]
+  },
+  {
+    "id": "software-install",
+    "subject": "Approved software installation request",
+    "lane": "INTERNAL_IT",
+    "response": "We can check whether the requested software is approved for your role and device. Please provide the application name, business purpose, and device asset tag. IT Endpoint Support will confirm compatibility and the approved installation route.",
+    "documents": [
+      { "id": "KB-IT-033", "chunk": "KB-IT-033-v2-c02", "title": "Software Installation Guide", "excerpt": "Install applications only from the company software portal. Requests for applications not listed in the portal must include a business purpose and are reviewed by IT Endpoint Support." },
+      { "id": "POL-IT-015", "chunk": "POL-IT-015-v2-c01", "title": "Endpoint Change Policy", "excerpt": "Software changes are evaluated for licensing, security, and device compatibility before deployment. Users should not install unapproved executables or bypass endpoint controls." }
+    ]
+  }
+]
